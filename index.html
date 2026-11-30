@@ -479,7 +479,7 @@
       align-items: center;
       justify-content: center;
       z-index: 9999;
-      padding: 16px;
+      padding: 12px;
     }
     .kiriban-card {
       background: #15151e;
@@ -555,12 +555,12 @@
       background: #15151e;
       border: 2px solid var(--accent-gold);
       border-radius: 8px;
-      max-width: 680px;
+      max-width: 720px;
       width: 100%;
-      max-height: 88vh;
+      max-height: 90vh;
       display: flex;
       flex-direction: column;
-      padding: 16px 14px;
+      padding: 14px 12px;
       box-shadow: 0 0 30px rgba(212, 175, 55, 0.35);
       animation: popIn 0.25s ease;
       font-family: sans-serif;
@@ -569,14 +569,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border-color);
       gap: 8px;
       flex-shrink: 0;
     }
     .ranking-title {
-      font-size: 1.0rem;
+      font-size: 0.98rem;
       font-weight: bold;
       color: var(--accent-gold);
       min-width: 0;
@@ -585,14 +585,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
     .ranking-tabs {
       display: flex;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
@@ -689,7 +689,7 @@
       flex-shrink: 0;
     }
 
-    /* ===== 資料モーダル内の本文・歌詞・2列比較・抽出切替 ===== */
+    /* ===== 資料モーダル内の本文・歌詞・2列比較 ===== */
     .archive-modal-scroll {
       flex: 1;
       min-height: 160px;
@@ -697,7 +697,7 @@
       background: #0d0d12;
       border: 1px solid var(--border-color);
       border-radius: 6px;
-      padding: 14px 12px;
+      padding: 12px 8px;
       font-family: var(--font-family);
     }
     .archive-compare-grid {
@@ -739,7 +739,6 @@
       color: var(--accent-gold);
       border: 1px solid var(--accent-gold);
     }
-    /* 【修正】flex-shrink: 0 で全11話ボタンが潰れずにすべて見えるように！ */
     .archive-chapter-chips {
       display: flex;
       flex-wrap: wrap;
@@ -752,9 +751,9 @@
       background: #1e1e28;
       border: 1px solid var(--border-color);
       color: #bbb;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 14px;
-      font-size: 0.73rem;
+      font-size: 0.76rem;
       cursor: pointer;
     }
     .archive-chip-btn.active {
@@ -763,56 +762,88 @@
       color: #fff;
       font-weight: bold;
     }
-    .archive-chip-btn.digest {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
-    }
-    .archive-chip-btn.digest.active {
-      background: var(--accent-gold);
-      color: #000;
-    }
-    .archive-extract-toggle {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
-      flex-shrink: 0;
-    }
-    .archive-digest-card {
-      padding-bottom: 18px;
-      margin-bottom: 18px;
+
+    /* ===== 【B案】かいとん。歌詞×本編 左右2列ペア対比カード ===== */
+    .kaiton-pair-card {
+      display: grid;
+      grid-template-columns: 42% 1fr;
+      gap: 7px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
       border-bottom: 1px dashed var(--border-color);
+      align-items: stretch;
     }
-    .archive-digest-card:last-child {
+    .kaiton-pair-card:last-child {
       border-bottom: none;
       margin-bottom: 0;
+      padding-bottom: 0;
     }
-    .archive-digest-head {
+    .kaiton-lyric-col {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: 5px;
+      padding: 8px 6px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
-      font-family: sans-serif;
+      min-width: 0;
     }
-    .archive-digest-title {
-      font-size: 0.85rem;
+    .kaiton-chapter-label {
+      font-family: sans-serif;
+      font-size: 0.72rem;
       font-weight: bold;
       color: var(--accent-gold);
+      line-height: 1.35;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding-bottom: 4px;
     }
-    .archive-digest-jump {
+    .kaiton-lyric-text {
+      font-size: 0.71rem;
+      line-height: 1.72;
+      color: #eee;
+      white-space: pre-wrap;
+      text-align: center;
+    }
+    .kaiton-lyric-none {
+      font-family: sans-serif;
+      font-size: 0.7rem;
+      color: #888;
+      font-style: italic;
+      text-align: center;
+      padding: 8px 2px;
+    }
+    .kaiton-jump-btn {
       background: #1e1e2a;
       border: 1px solid var(--accent-gold);
       color: var(--accent-gold);
-      padding: 2px 9px;
+      padding: 4px 6px;
       border-radius: 12px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
+      font-family: sans-serif;
+      font-weight: bold;
       cursor: pointer;
-      white-space: nowrap;
+      width: 100%;
+      text-align: center;
+      transition: all 0.15s;
     }
-    .archive-digest-jump:hover {
+    .kaiton-jump-btn:hover {
       background: var(--accent-gold);
       color: #000;
     }
+    .kaiton-novel-col {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 5px;
+      padding: 8px 9px;
+      min-width: 0;
+    }
+    .kaiton-novel-col .block-base {
+      font-size: 0.76rem;
+      line-height: 1.78;
+    }
+
     .btn-jump-chapter {
       background: #20202e;
       border: 1px solid var(--accent-gold);
@@ -1043,15 +1074,15 @@
     </div>
   </div>
 
-  <!-- 考察⑤・⑥用 関連本編モーダル（シーン自動抽出＆一気読み対応） -->
+  <!-- 考察⑤・⑥用 関連本編モーダル（考察⑥は左右2列・歌詞×本編対比！） -->
   <div id="archive-novel-modal" class="kiriban-overlay" style="display: none;" onclick="if(event.target===this) closeArchiveNovelModal();">
     <div class="ranking-card">
       <div class="ranking-header">
         <div class="ranking-title" id="archive-novel-title">📖 関連本編</div>
         <button class="btn-icon" onclick="closeArchiveNovelModal()">✕</button>
       </div>
+      <div class="archive-modal-playbar" id="archive-novel-play-btns"></div>
       <div class="archive-chapter-chips" id="archive-novel-tabs"></div>
-      <div class="archive-extract-toggle" id="archive-extract-toggle" style="display: none;"></div>
       <div class="archive-modal-scroll" id="archive-novel-body"></div>
       <div class="ranking-footer">
         <button class="btn-jump-chapter" id="btn-jump-chapter" onclick="jumpToSelectedChapter()">📖 この章の本編ページへ移動 →</button>
@@ -1274,7 +1305,7 @@
             { label: "光折", title: "30.光折 -Light of Resistance-", mp3: "BGM/1-30.光折 - Light of Resistance -.mp3", lyricFile: "v1_29.txt" }
           ],
           compareMode: true,
-          supportsExtract: false,
+          kaitonCompareMode: false,
           relatedChapters: [
             { label: "26# 影折", novelFile: "v1_26.txt" },
             { label: "29# 光折", novelFile: "v1_29.txt" }
@@ -1293,7 +1324,7 @@
             { label: "出没自在。", title: "39.出没自在。", mp3: "BGM/2-39.出没自在。.mp3", lyricFile: "v2_omake_3.txt" }
           ],
           compareMode: false,
-          supportsExtract: true,
+          kaitonCompareMode: true,
           relatedChapters: [
             { label: "6# 覚醒（居酒屋）", novelFile: "v2_06.txt", startRegex: /[—─\-]*そのころ。/ },
             { label: "9# 宿場（珈琲牛乳）", novelFile: "v2_09.txt", startRegex: /[—─\-]*刻を同じくして。/ },
@@ -1738,8 +1769,7 @@
     // ===== 考察⑤・⑥専用 下固定聴き比べ＆資料ビューア =====
     let currentArchiveTrackIdx = 0;
     let currentArchiveLyricMode = 0;
-    let currentArchiveNovelIdx = 0; // "digest" または 0..n-1
-    let currentArchiveExtractOnly = true;
+    let currentArchiveNovelIdx = 0;
     let returnArchiveIndex = null;
     let returnArchiveLabel = "";
     let returnArchiveScrollY = 0;
@@ -1795,6 +1825,7 @@
 
       buildButtons("archive-track-btns");
       buildButtons("archive-lyric-play-btns");
+      buildButtons("archive-novel-play-btns");
     }
 
     function toggleArchiveTrack(tIdx) {
@@ -1914,13 +1945,11 @@
 
       let sliced = normalized.substring(match.index);
 
-      // 後続の別タグ（---赤枠 等）があればその手前で切る
       const nextTagIdx = sliced.search(/\n---/);
       if (nextTagIdx !== -1) {
         sliced = sliced.substring(0, nextTagIdx);
       }
 
-      // 指定された終了フレーズを含む行の末尾までで切る
       if (rule.endPhrase) {
         const endIdx = sliced.indexOf(rule.endPhrase);
         if (endIdx !== -1) {
@@ -1932,12 +1961,26 @@
       return sliced.trim();
     }
 
+    // ----- 『出没自在。』歌詞の10連抽出ヘルパー -----
+    function extractKaitonStanzas(rawLyric) {
+      if (!rawLyric) return [];
+      const normalized = rawLyric.replace(/\r\n/g, "\n");
+      const cleanText = normalized
+        .split("\n")
+        .filter(line => !line.startsWith("---"))
+        .join("\n");
+      const blocks = cleanText.split(/\n\s*\n/);
+      return blocks
+        .map(b => b.trim())
+        .filter(b => b.includes("かいとん。かいとん。"));
+    }
+
     // ----- 関連本編モーダル -----
     function openArchiveNovelModal() {
       const ch = chapters[currentIndex];
       if (!ch || !ch.archiveTools || !ch.archiveTools.relatedChapters) return;
-      currentArchiveNovelIdx = ch.archiveTools.supportsExtract ? "digest" : 0;
-      currentArchiveExtractOnly = true;
+      currentArchiveNovelIdx = 0;
+      renderArchiveTrackButtons();
       renderArchiveNovelModal();
       document.getElementById("archive-novel-modal").style.display = "flex";
     }
@@ -1953,16 +1996,60 @@
       const relList = tools.relatedChapters;
 
       const tabsEl = document.getElementById("archive-novel-tabs");
-      tabsEl.innerHTML = "";
+      const jumpBtn = document.getElementById("btn-jump-chapter");
+      const bodyEl = document.getElementById("archive-novel-body");
+      bodyEl.innerHTML = "<p style='text-align:center;'>読み込み中...</p>";
 
-      if (tools.supportsExtract) {
-        const digestBtn = document.createElement("button");
-        digestBtn.className = "archive-chip-btn digest" + (currentArchiveNovelIdx === "digest" ? " active" : "");
-        digestBtn.innerText = "✨ 全11シーン一気読み";
-        digestBtn.onclick = () => { currentArchiveNovelIdx = "digest"; renderArchiveNovelModal(); };
-        tabsEl.appendChild(digestBtn);
+      // ===== 考察⑥：B案（左：歌詞4行＋章名＋この章へ ／ 右：かいとん。シーン抽出） =====
+      if (tools.kaitonCompareMode) {
+        document.getElementById("archive-novel-title").innerText = "🕵️‍♀️ かいとん。歌詞 × 本編 対比";
+        tabsEl.style.display = "none";
+        jumpBtn.style.display = "none";
+
+        const [rawLyric, ...allNovelTexts] = await Promise.all([
+          fetchText("lyrics/" + tools.tracks[0].lyricFile),
+          ...relList.map(rel => fetchText("novel/" + rel.novelFile))
+        ]);
+
+        const stanzas = extractKaitonStanzas(rawLyric);
+        let html = "";
+
+        relList.forEach((rel, idx) => {
+          const stanza = stanzas[idx];
+          const extracted = extractSceneFromNovel(allNovelTexts[idx], rel);
+          const contentHtml = extracted
+            ? parseCustomMarkup("---白左\n" + extracted, "align-left")
+            : parseCustomMarkup(allNovelTexts[idx], "align-left");
+
+          const lyricHtml = stanza
+            ? `<div class="kaiton-lyric-text">${stanza}</div>`
+            : `<div class="kaiton-lyric-none">♪ 歌詞にはない特別シーン</div>`;
+
+          html += `
+            <div class="kaiton-pair-card">
+              <div class="kaiton-lyric-col">
+                <div>
+                  <div class="kaiton-chapter-label">◆ ${rel.label}</div>
+                  ${lyricHtml}
+                </div>
+                <button class="kaiton-jump-btn" onclick="jumpToSpecificNovelFile('${rel.novelFile}')">📖 この章へ →</button>
+              </div>
+              <div class="kaiton-novel-col">
+                ${contentHtml}
+              </div>
+            </div>
+          `;
+        });
+
+        bodyEl.innerHTML = html;
+        bodyEl.scrollTop = 0;
+        return;
       }
 
+      // ===== 考察⑤：26#影折 / 29#光折 の切り替え表示 =====
+      tabsEl.style.display = "flex";
+      jumpBtn.style.display = "inline-block";
+      tabsEl.innerHTML = "";
       relList.forEach((rel, idx) => {
         const btn = document.createElement("button");
         btn.className = "archive-chip-btn" + (currentArchiveNovelIdx === idx ? " active" : "");
@@ -1971,64 +2058,11 @@
         tabsEl.appendChild(btn);
       });
 
-      const toggleEl = document.getElementById("archive-extract-toggle");
-      const jumpBtn = document.getElementById("btn-jump-chapter");
-      const bodyEl = document.getElementById("archive-novel-body");
-      bodyEl.innerHTML = "<p style='text-align:center;'>読み込み中...</p>";
-
-      if (currentArchiveNovelIdx === "digest" && tools.supportsExtract) {
-        document.getElementById("archive-novel-title").innerText = "🕵️‍♀️ かいとん。登場シーン一気読み";
-        toggleEl.style.display = "none";
-        jumpBtn.style.display = "none";
-
-        const allTexts = await Promise.all(relList.map(rel => fetchText("novel/" + rel.novelFile)));
-        let html = "";
-        relList.forEach((rel, idx) => {
-          const extracted = extractSceneFromNovel(allTexts[idx], rel);
-          const contentHtml = extracted
-            ? parseCustomMarkup("---白左\n" + extracted, "align-left")
-            : parseCustomMarkup(allTexts[idx], "align-left");
-          html += `
-            <div class="archive-digest-card">
-              <div class="archive-digest-head">
-                <span class="archive-digest-title">◆ ${rel.label}</span>
-                <button class="archive-digest-jump" onclick="jumpToSpecificNovelFile('${rel.novelFile}')">この章へ →</button>
-              </div>
-              ${contentHtml}
-            </div>
-          `;
-        });
-        bodyEl.innerHTML = html;
-        bodyEl.scrollTop = 0;
-        return;
-      }
-
-      const safeIdx = (typeof currentArchiveNovelIdx === "number") ? currentArchiveNovelIdx : 0;
-      const currentRel = relList[safeIdx];
+      const currentRel = relList[currentArchiveNovelIdx];
       document.getElementById("archive-novel-title").innerText = `📖 本編資料：${currentRel.label}`;
-      jumpBtn.style.display = "inline-block";
-
-      if (tools.supportsExtract && currentRel.startRegex) {
-        toggleEl.style.display = "flex";
-        toggleEl.innerHTML = `
-          <button class="rank-tab-btn ${currentArchiveExtractOnly ? 'active' : ''}" onclick="currentArchiveExtractOnly=true; renderArchiveNovelModal();">🔍 かいとん。シーンのみ</button>
-          <button class="rank-tab-btn ${!currentArchiveExtractOnly ? 'active' : ''}" onclick="currentArchiveExtractOnly=false; renderArchiveNovelModal();">📄 この章の全文</button>
-        `;
-      } else {
-        toggleEl.style.display = "none";
-      }
 
       const raw = await fetchText("novel/" + currentRel.novelFile);
-      if (tools.supportsExtract && currentArchiveExtractOnly && currentRel.startRegex) {
-        const extracted = extractSceneFromNovel(raw, currentRel);
-        if (extracted) {
-          bodyEl.innerHTML = parseCustomMarkup("---白左\n" + extracted, "align-left");
-        } else {
-          bodyEl.innerHTML = parseCustomMarkup(raw, "align-left");
-        }
-      } else {
-        bodyEl.innerHTML = parseCustomMarkup(raw, "align-left");
-      }
+      bodyEl.innerHTML = parseCustomMarkup(raw, "align-left");
       bodyEl.scrollTop = 0;
     }
 
@@ -2050,8 +2084,7 @@
     function jumpToSelectedChapter() {
       const ch = chapters[currentIndex];
       if (!ch || !ch.archiveTools) return;
-      const safeIdx = (typeof currentArchiveNovelIdx === "number") ? currentArchiveNovelIdx : 0;
-      const rel = ch.archiveTools.relatedChapters[safeIdx];
+      const rel = ch.archiveTools.relatedChapters[currentArchiveNovelIdx];
       if (!rel) return;
       jumpToSpecificNovelFile(rel.novelFile);
     }
