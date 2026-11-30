@@ -763,7 +763,7 @@
       font-weight: bold;
     }
 
-    /* ===== 【B案】かいとん。歌詞×本編 左右2列ペア対比カード ===== */
+    /* ===== かいとん。歌詞×本編 左右2列ペア対比カード ===== */
     .kaiton-pair-card {
       display: grid;
       grid-template-columns: 42% 1fr;
@@ -786,7 +786,7 @@
       padding: 8px 6px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 8px;
       min-width: 0;
     }
@@ -798,6 +798,7 @@
       line-height: 1.35;
       border-bottom: 1px solid rgba(212, 175, 55, 0.2);
       padding-bottom: 4px;
+      margin-bottom: 6px;
     }
     .kaiton-lyric-text {
       font-size: 0.71rem;
@@ -1329,7 +1330,7 @@
             { label: "6# 覚醒（居酒屋）", novelFile: "v2_06.txt", startRegex: /[—─\-]*そのころ。/ },
             { label: "9# 宿場（珈琲牛乳）", novelFile: "v2_09.txt", startRegex: /[—─\-]*刻を同じくして。/ },
             { label: "11# 露店（柳川鍋）", novelFile: "v2_11.txt", startRegex: /[—─\-]*そのとき。/ },
-            { label: "14# 加入（路地裏）", novelFile: "v2_14.txt", startRegex: /宿場町の路地裏、かいとん。がいた。/ },
+            { label: "14# 加入（路地裏）", novelFile: "v2_14.txt", startRegex: /[—─\-]*宿場町の路地裏[、\s]*かいとん。がいた。/ },
             { label: "15# 険路（木陰）", novelFile: "v2_15.txt", startRegex: /一方、木陰の奥。/ },
             { label: "20# 光奏（岩場）", novelFile: "v2_20.txt", startRegex: /[—─\-]*その様子を、さらに遠くから見つめる影があった。/ },
             { label: "23# 撤退（高台）", novelFile: "v2_23.txt", startRegex: /そして[—─\-]+。\s*\n高台の上、かいとん。/ },
