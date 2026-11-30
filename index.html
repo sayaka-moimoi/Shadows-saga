@@ -63,10 +63,12 @@
       margin: 0 auto;
       padding: 20px 16px 100px;
     }
-    /* 歌詞ページ表示時は2段固定フッターの分だけ下余白を広く確保 */
-    body.lyric-mode main {
-      padding-bottom: 165px;
-    }
+    /* 下固定バーが増えた時に一番下が隠れないよう余白を自動調整 */
+    body.lyric-mode main { padding-bottom: 165px; }
+    body.archive-mode main { padding-bottom: 195px; }
+    body.has-return-bar main { padding-bottom: 165px; }
+    body.lyric-mode.has-return-bar main { padding-bottom: 220px; }
+
     .chapter-header {
       text-align: center;
       margin-bottom: 25px;
@@ -275,7 +277,7 @@
       transform: translateY(-1px);
     }
 
-    /* ===== 【再改修】下固定2段フッター（いいねバー＋前の曲/次の曲） ===== */
+    /* ===== 下固定マルチフッター ===== */
     .bottom-fixed-wrap {
       position: fixed;
       bottom: 0;
@@ -364,6 +366,7 @@
       border-radius: 50%;
       font-size: 0.78rem;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .clap-close-btn:hover {
       border-color: var(--accent-gold);
@@ -376,7 +379,95 @@
       text-align: right;
     }
 
-    /* キリ番 ＆ ランキング共通モーダルオーバーレイ */
+    /* ===== 【新機能】考察⑤・⑥専用 下固定聴き比べ＆資料バー ===== */
+    .archive-fixed-bar {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 8px 14px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: sans-serif;
+    }
+    .archive-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .archive-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .archive-track-btn {
+      background: #1d1d2a;
+      border: 1px solid var(--border-color);
+      color: #ccc;
+      padding: 4px 11px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .archive-track-btn.active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+    }
+    .archive-track-btn.playing {
+      box-shadow: 0 0 8px rgba(201, 42, 42, 0.7);
+      border-color: var(--accent-gold);
+    }
+    .archive-tool-btn {
+      background: #171722;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .archive-tool-btn:hover {
+      background: var(--accent-gold);
+      color: #000;
+    }
+    .archive-audio-slim {
+      width: 100%;
+      height: 30px;
+      filter: invert(0.9) hue-rotate(180deg);
+    }
+
+    /* ===== 【新機能】本編移動後の「元の考察へ戻る」バー ===== */
+    .return-fixed-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      background: rgba(212, 175, 55, 0.08);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      font-family: sans-serif;
+    }
+    .btn-return-archive {
+      background: #241d15;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-return-archive:hover {
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    /* キリ番 ＆ ランキング ＆ 資料モーダル共通オーバーレイ */
     .kiriban-overlay {
       position: fixed;
       top: 0; left: 0;
@@ -387,7 +478,7 @@
       align-items: center;
       justify-content: center;
       z-index: 9999;
-      padding: 20px;
+      padding: 16px;
     }
     .kiriban-card {
       background: #15151e;
@@ -458,17 +549,17 @@
       cursor: pointer;
     }
 
-    /* ===== 全曲いいねランキングモーダル ===== */
+    /* ===== ランキング ＆ 資料ビューア共通カード ===== */
     .ranking-card {
       background: #15151e;
       border: 2px solid var(--accent-gold);
       border-radius: 8px;
-      max-width: 560px;
+      max-width: 680px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 88vh;
       display: flex;
       flex-direction: column;
-      padding: 20px 16px;
+      padding: 18px 14px;
       box-shadow: 0 0 30px rgba(212, 175, 55, 0.35);
       animation: popIn 0.25s ease;
       font-family: sans-serif;
@@ -477,28 +568,32 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border-color);
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .ranking-title {
-      font-size: 1.1rem;
+      font-size: 1.02rem;
       font-weight: bold;
       color: var(--accent-gold);
     }
     .ranking-tabs {
       display: flex;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
     .rank-tab-btn {
       flex: 1;
+      min-width: 80px;
       background: #1e1e28;
       border: 1px solid var(--border-color);
       color: #999;
       padding: 6px 8px;
       border-radius: 4px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: bold;
       cursor: pointer;
     }
@@ -553,10 +648,7 @@
     .rank-1 { color: #ffd700; font-size: 1.05rem; }
     .rank-2 { color: #e0e0e0; font-size: 1.0rem; }
     .rank-3 { color: #cd7f32; font-size: 0.98rem; }
-    .rank-song-info {
-      min-width: 0;
-      text-align: left;
-    }
+    .rank-song-info { min-width: 0; text-align: left; }
     .rank-song-name {
       font-size: 0.88rem;
       font-weight: bold;
@@ -565,10 +657,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .rank-song-sub {
-      font-size: 0.72rem;
-      color: #888;
-    }
+    .rank-song-sub { font-size: 0.72rem; color: #888; }
     .rank-likes {
       background: rgba(201, 42, 42, 0.2);
       border: 1px solid var(--accent-red);
@@ -584,6 +673,95 @@
       display: flex;
       justify-content: center;
       gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== 資料モーダル内の本文・歌詞・2列比較エリア ===== */
+    .archive-modal-scroll {
+      flex: 1;
+      overflow-y: auto;
+      background: #0d0d12;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 16px 12px;
+      font-family: var(--font-family);
+    }
+    .archive-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .archive-compare-col {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 10px 6px;
+      min-width: 0;
+    }
+    .archive-compare-col .block-base {
+      font-size: 0.72rem;
+      line-height: 1.75;
+    }
+    .archive-compare-col .style-gold {
+      font-size: 0.95rem;
+    }
+    .archive-compare-badge {
+      font-family: sans-serif;
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-align: center;
+      padding: 3px 6px;
+      margin-bottom: 8px;
+      border-radius: 4px;
+    }
+    .badge-shadow {
+      background: rgba(201, 42, 42, 0.2);
+      color: #ff8787;
+      border: 1px solid var(--accent-red);
+    }
+    .badge-light {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold);
+    }
+    .archive-chapter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+      max-height: 92px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .archive-chip-btn {
+      background: #1e1e28;
+      border: 1px solid var(--border-color);
+      color: #bbb;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .archive-chip-btn.active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+      font-weight: bold;
+    }
+    .btn-jump-chapter {
+      background: #20202e;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-jump-chapter:hover {
+      background: var(--accent-gold);
+      color: #000;
     }
 
     .omake-selector {
@@ -785,6 +963,38 @@
     </div>
   </div>
 
+  <!-- 【新機能】考察⑤・⑥用 歌詞／鏡像比較モーダル -->
+  <div id="archive-lyric-modal" class="kiriban-overlay" style="display: none;" onclick="if(event.target===this) closeArchiveLyricModal();">
+    <div class="ranking-card">
+      <div class="ranking-header">
+        <div class="ranking-title" id="archive-lyric-title">📜 歌詞資料</div>
+        <div class="archive-btn-group" id="archive-lyric-play-btns"></div>
+        <button class="btn-icon" onclick="closeArchiveLyricModal()">✕</button>
+      </div>
+      <div class="ranking-tabs" id="archive-lyric-tabs" style="display: none;"></div>
+      <div class="archive-modal-scroll" id="archive-lyric-body"></div>
+      <div class="ranking-footer">
+        <button class="btn-kiriban-close" onclick="closeArchiveLyricModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 【新機能】考察⑤・⑥用 関連本編モーダル -->
+  <div id="archive-novel-modal" class="kiriban-overlay" style="display: none;" onclick="if(event.target===this) closeArchiveNovelModal();">
+    <div class="ranking-card">
+      <div class="ranking-header">
+        <div class="ranking-title" id="archive-novel-title">📖 関連本編</div>
+        <button class="btn-icon" onclick="closeArchiveNovelModal()">✕</button>
+      </div>
+      <div class="archive-chapter-chips" id="archive-novel-tabs"></div>
+      <div class="archive-modal-scroll" id="archive-novel-body"></div>
+      <div class="ranking-footer">
+        <button class="btn-jump-chapter" id="btn-jump-chapter" onclick="jumpToSelectedChapter()">📖 この章の本編ページへ移動 →</button>
+        <button class="btn-kiriban-close" onclick="closeArchiveNovelModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+
   <main>
     <div class="chapter-header">
       <div class="volume-tag" id="vol-tag">第１巻：Dawn Beyond Shadows</div>
@@ -853,8 +1063,26 @@
     </div>
   </main>
 
-  <!-- 【再改修】下固定2段フッター -->
+  <!-- 下固定マルチフッター -->
   <div class="bottom-fixed-wrap">
+    <!-- 本編ページへジャンプした時に表示される「元の考察へ戻る」バー -->
+    <div class="return-fixed-bar" id="return-fixed-bar" style="display: none;">
+      <button class="btn-return-archive" id="btn-return-archive" onclick="returnToArchive()">↩ 考察へ戻る</button>
+      <button class="clap-close-btn" onclick="dismissReturnBar()" aria-label="閉じる">✕</button>
+    </div>
+
+    <!-- 考察⑤・⑥専用：下固定・聴き比べ＆資料バー -->
+    <div class="archive-fixed-bar" id="archive-fixed-bar" style="display: none;">
+      <div class="archive-bar-top">
+        <div class="archive-btn-group" id="archive-track-btns"></div>
+        <div class="archive-btn-group">
+          <button class="archive-tool-btn" onclick="openArchiveLyricModal()">📜 歌詞</button>
+          <button class="archive-tool-btn" onclick="openArchiveNovelModal()">📖 本編</button>
+        </div>
+      </div>
+      <audio id="archive-audio-player" class="archive-audio-slim" controls preload="metadata" src=""></audio>
+    </div>
+
     <!-- 歌詞タブ表示時のみ「前の曲/次の曲」の直上に固定表示されるいいねバー -->
     <div class="clap-fixed-bar" id="clap-fixed-bar" style="display: none;">
       <div class="clap-response-card" id="clap-popup-lyric" onclick="closeClapPopup()"></div>
@@ -968,8 +1196,52 @@
       { vol: "巻末アーカイブ：AI徹底考察", title: "考察②：カニの変遷と奇跡の軌跡", song: "", mp3: "", novelFile: "review_02.txt", lyricFile: "" },
       { vol: "巻末アーカイブ：AI徹底考察", title: "考察③：キャラクター別名（迷）シーン大集合！", song: "", mp3: "", novelFile: "review_03.txt", lyricFile: "" },
       { vol: "巻末アーカイブ：AI徹底考察", title: "考察④：文体批評・４連続一人称リレー", song: "", mp3: "", novelFile: "review_04.txt", lyricFile: "" },
-      { vol: "巻末アーカイブ：AI徹底考察", title: "考察⑤：楽曲解剖・『影折』vs『光折』の鏡像対比", song: "", mp3: "", novelFile: "review_05.txt", lyricFile: "" },
-      { vol: "巻末アーカイブ：AI徹底考察", title: "考察⑥：出没自在。かいとん。姐さんの全編監視録", song: "", mp3: "", novelFile: "review_06.txt", lyricFile: "" },
+      { 
+        vol: "巻末アーカイブ：AI徹底考察", 
+        title: "考察⑤：楽曲解剖・『影折』vs『光折』の鏡像対比", 
+        song: "", 
+        mp3: "", 
+        novelFile: "review_05.txt", 
+        lyricFile: "",
+        archiveTools: {
+          tracks: [
+            { label: "影折", title: "27.影折 -Shadow's Wrath-", mp3: "BGM/1-27.影折 - Shadow's Wrath -.mp3", lyricFile: "v1_26.txt" },
+            { label: "光折", title: "30.光折 -Light of Resistance-", mp3: "BGM/1-30.光折 - Light of Resistance -.mp3", lyricFile: "v1_29.txt" }
+          ],
+          compareMode: true,
+          relatedChapters: [
+            { label: "26# 影折", novelFile: "v1_26.txt" },
+            { label: "29# 光折", novelFile: "v1_29.txt" }
+          ]
+        }
+      },
+      { 
+        vol: "巻末アーカイブ：AI徹底考察", 
+        title: "考察⑥：出没自在。かいとん。姐さんの全編監視録", 
+        song: "", 
+        mp3: "", 
+        novelFile: "review_06.txt", 
+        lyricFile: "",
+        archiveTools: {
+          tracks: [
+            { label: "出没自在。", title: "39.出没自在。", mp3: "BGM/2-39.出没自在。.mp3", lyricFile: "v2_omake_3.txt" }
+          ],
+          compareMode: false,
+          relatedChapters: [
+            { label: "6# 覚醒（居酒屋）", novelFile: "v2_06.txt" },
+            { label: "9# 宿場（珈琲牛乳）", novelFile: "v2_09.txt" },
+            { label: "11# 露店（柳川鍋）", novelFile: "v2_11.txt" },
+            { label: "14# 加入（路地裏）", novelFile: "v2_14.txt" },
+            { label: "15# 険路（木陰）", novelFile: "v2_15.txt" },
+            { label: "20# 光奏（岩場）", novelFile: "v2_20.txt" },
+            { label: "23# 撤退（高台）", novelFile: "v2_23.txt" },
+            { label: "24# 消沈（徳利）", novelFile: "v2_24.txt" },
+            { label: "27# 楽譜（バー）", novelFile: "v2_27.txt" },
+            { label: "28# 川越（辛麺）", novelFile: "v2_28.txt" },
+            { label: "31# 追撃（天の声）", novelFile: "v2_31.txt" }
+          ]
+        }
+      },
 
       // ----------------- 外伝 -----------------
       { vol: "外伝シリーズ", title: "外伝1『蛍丸』", song: "", mp3: "", novelFile: "gaiden_01.txt", lyricFile: "" }
@@ -1221,10 +1493,9 @@
       document.getElementById("clap-count-display-lyric").innerText = currentSongLikes;
       localStorage.setItem("shadows_saga_like_" + songKey, currentSongLikes);
 
-      // ランダムお礼メッセージ表示（✕ボタン＆枠タップで閉じる＋注釈内蔵）
       let chosenMsg;
       if (Math.random() < 0.02) {
-        chosenMsg = clapMessages[clapMessages.length - 1]; // 激レアカニ
+        chosenMsg = clapMessages[clapMessages.length - 1];
       } else {
         const normalList = clapMessages.slice(0, -1);
         chosenMsg = normalList[Math.floor(Math.random() * normalList.length)];
@@ -1240,7 +1511,6 @@
       `;
       popup.style.display = "block";
 
-      // APIへカウント送信し、最新値で同期
       try {
         const res = await fetch(`${COUNT_API_BASE}/hit/${KEY_PREFIX}song_${encodeURIComponent(songKey)}`);
         if (res.ok) {
@@ -1398,6 +1668,261 @@
         `;
         listEl.appendChild(row);
       });
+    }
+
+    // ===== 【新機能】考察⑤・⑥専用 下固定聴き比べ＆資料ビューア =====
+    let currentArchiveTrackIdx = 0;
+    let currentArchiveLyricMode = 0; // 0..n-1: 個別トラック, "compare": 左右比較
+    let currentArchiveNovelIdx = 0;
+    let returnArchiveIndex = null;
+    let returnArchiveLabel = "";
+    let returnArchiveScrollY = 0;
+
+    function setupArchiveBar(ch) {
+      const bar = document.getElementById("archive-fixed-bar");
+      const player = document.getElementById("archive-audio-player");
+
+      if (!ch.archiveTools) {
+        if (player) {
+          player.pause();
+          player.removeAttribute("src");
+          player.load();
+        }
+        bar.style.display = "none";
+        document.body.classList.remove("archive-mode");
+        return;
+      }
+
+      bar.style.display = "block";
+      document.body.classList.add("archive-mode");
+      currentArchiveTrackIdx = 0;
+
+      // 最初のトラックをセット（再生はまだしない）
+      const firstTrack = ch.archiveTools.tracks[0];
+      if (firstTrack && player) {
+        player.src = firstTrack.mp3;
+        player.load();
+      }
+      renderArchiveTrackButtons();
+    }
+
+    function renderArchiveTrackButtons() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+
+      const player = document.getElementById("archive-audio-player");
+      const isPlaying = player && !player.paused && !player.ended && player.currentSrc;
+
+      const buildButtons = (containerId) => {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = "";
+        ch.archiveTools.tracks.forEach((tr, idx) => {
+          const isActive = (idx === currentArchiveTrackIdx);
+          const isThisPlaying = isActive && isPlaying;
+          const btn = document.createElement("button");
+          btn.className = "archive-track-btn" + (isActive ? " active" : "") + (isThisPlaying ? " playing" : "");
+          btn.innerText = (isThisPlaying ? "⏸ " : "▶ ") + tr.label;
+          btn.onclick = () => toggleArchiveTrack(idx);
+          container.appendChild(btn);
+        });
+      };
+
+      buildButtons("archive-track-btns");
+      buildButtons("archive-lyric-play-btns");
+    }
+
+    function toggleArchiveTrack(tIdx) {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+      const track = ch.archiveTools.tracks[tIdx];
+      const player = document.getElementById("archive-audio-player");
+      if (!track || !player) return;
+
+      if (currentArchiveTrackIdx === tIdx && player.src) {
+        if (player.paused) {
+          player.play().catch(() => {});
+        } else {
+          player.pause();
+        }
+      } else {
+        currentArchiveTrackIdx = tIdx;
+        player.src = track.mp3;
+        player.load();
+        player.play().catch(() => {});
+      }
+      renderArchiveTrackButtons();
+    }
+
+    function setupArchiveAudioEvents() {
+      const player = document.getElementById("archive-audio-player");
+      if (!player) return;
+      player.addEventListener("play", renderArchiveTrackButtons);
+      player.addEventListener("pause", renderArchiveTrackButtons);
+      player.addEventListener("ended", renderArchiveTrackButtons);
+    }
+
+    // ----- 歌詞／鏡像比較モーダル -----
+    function openArchiveLyricModal() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+
+      const tools = ch.archiveTools;
+      const tabsEl = document.getElementById("archive-lyric-tabs");
+      const titleEl = document.getElementById("archive-lyric-title");
+
+      titleEl.innerText = tools.compareMode ? "📜 歌詞比較：影折 vs 光折" : `📜 ${tools.tracks[0].title}`;
+
+      if (tools.tracks.length > 1 || tools.compareMode) {
+        tabsEl.style.display = "flex";
+        currentArchiveLyricMode = tools.compareMode ? "compare" : 0;
+      } else {
+        tabsEl.style.display = "none";
+        currentArchiveLyricMode = 0;
+      }
+
+      renderArchiveLyricModal();
+      document.getElementById("archive-lyric-modal").style.display = "flex";
+    }
+
+    function closeArchiveLyricModal() {
+      document.getElementById("archive-lyric-modal").style.display = "none";
+    }
+
+    async function renderArchiveLyricModal() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+      const tools = ch.archiveTools;
+
+      const tabsEl = document.getElementById("archive-lyric-tabs");
+      tabsEl.innerHTML = "";
+      tools.tracks.forEach((tr, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "rank-tab-btn" + (currentArchiveLyricMode === idx ? " active" : "");
+        btn.innerText = tr.label;
+        btn.onclick = () => { currentArchiveLyricMode = idx; renderArchiveLyricModal(); };
+        tabsEl.appendChild(btn);
+      });
+      if (tools.compareMode && tools.tracks.length >= 2) {
+        const cmpBtn = document.createElement("button");
+        cmpBtn.className = "rank-tab-btn" + (currentArchiveLyricMode === "compare" ? " active" : "");
+        cmpBtn.innerText = "⚔️ 鏡像対比 (左右比較)";
+        cmpBtn.onclick = () => { currentArchiveLyricMode = "compare"; renderArchiveLyricModal(); };
+        tabsEl.appendChild(cmpBtn);
+      }
+
+      const bodyEl = document.getElementById("archive-lyric-body");
+      bodyEl.innerHTML = "<p style='text-align:center;'>読み込み中...</p>";
+
+      if (currentArchiveLyricMode === "compare" && tools.tracks.length >= 2) {
+        const [rawA, rawB] = await Promise.all([
+          fetchText("lyrics/" + tools.tracks[0].lyricFile),
+          fetchText("lyrics/" + tools.tracks[1].lyricFile)
+        ]);
+        bodyEl.innerHTML = `
+          <div class="archive-compare-grid">
+            <div class="archive-compare-col">
+              <div class="archive-compare-badge badge-shadow">${tools.tracks[0].label}</div>
+              ${parseCustomMarkup(rawA, "align-center")}
+            </div>
+            <div class="archive-compare-col">
+              <div class="archive-compare-badge badge-light">${tools.tracks[1].label}</div>
+              ${parseCustomMarkup(rawB, "align-center")}
+            </div>
+          </div>
+        `;
+      } else {
+        const tr = tools.tracks[typeof currentArchiveLyricMode === "number" ? currentArchiveLyricMode : 0];
+        const raw = await fetchText("lyrics/" + tr.lyricFile);
+        bodyEl.innerHTML = parseCustomMarkup(raw, "align-center");
+      }
+      bodyEl.scrollTop = 0;
+    }
+
+    // ----- 関連本編モーダル -----
+    function openArchiveNovelModal() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools || !ch.archiveTools.relatedChapters) return;
+      currentArchiveNovelIdx = 0;
+      renderArchiveNovelModal();
+      document.getElementById("archive-novel-modal").style.display = "flex";
+    }
+
+    function closeArchiveNovelModal() {
+      document.getElementById("archive-novel-modal").style.display = "none";
+    }
+
+    async function renderArchiveNovelModal() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+      const relList = ch.archiveTools.relatedChapters;
+
+      const tabsEl = document.getElementById("archive-novel-tabs");
+      tabsEl.innerHTML = "";
+      relList.forEach((rel, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "archive-chip-btn" + (idx === currentArchiveNovelIdx ? " active" : "");
+        btn.innerText = rel.label;
+        btn.onclick = () => { currentArchiveNovelIdx = idx; renderArchiveNovelModal(); };
+        tabsEl.appendChild(btn);
+      });
+
+      const currentRel = relList[currentArchiveNovelIdx];
+      document.getElementById("archive-novel-title").innerText = `📖 本編資料：${currentRel.label}`;
+
+      const bodyEl = document.getElementById("archive-novel-body");
+      bodyEl.innerHTML = "<p style='text-align:center;'>読み込み中...</p>";
+      const raw = await fetchText("novel/" + currentRel.novelFile);
+      bodyEl.innerHTML = parseCustomMarkup(raw, "align-left");
+      bodyEl.scrollTop = 0;
+    }
+
+    function jumpToSelectedChapter() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+      const rel = ch.archiveTools.relatedChapters[currentArchiveNovelIdx];
+      if (!rel) return;
+
+      const targetIdx = chapters.findIndex(c => c.novelFile === rel.novelFile);
+      if (targetIdx === -1) return;
+
+      // 戻る場所を記憶
+      returnArchiveIndex = currentIndex;
+      returnArchiveLabel = ch.title.split("：")[0];
+      returnArchiveScrollY = window.scrollY;
+
+      closeArchiveNovelModal();
+      loadChapter(targetIdx);
+      switchView("book");
+    }
+
+    function updateReturnBar() {
+      const bar = document.getElementById("return-fixed-bar");
+      const btn = document.getElementById("btn-return-archive");
+      if (returnArchiveIndex !== null && currentIndex !== returnArchiveIndex) {
+        btn.innerText = `↩ ${returnArchiveLabel}へ戻る`;
+        bar.style.display = "flex";
+        document.body.classList.add("has-return-bar");
+      } else {
+        if (currentIndex === returnArchiveIndex) {
+          returnArchiveIndex = null;
+        }
+        bar.style.display = "none";
+        document.body.classList.remove("has-return-bar");
+      }
+    }
+
+    async function returnToArchive() {
+      if (returnArchiveIndex === null) return;
+      const targetIdx = returnArchiveIndex;
+      const targetScroll = returnArchiveScrollY;
+      returnArchiveIndex = null;
+      await loadChapter(targetIdx, 0, targetScroll);
+    }
+
+    function dismissReturnBar() {
+      returnArchiveIndex = null;
+      updateReturnBar();
     }
 
     async function fetchText(path) {
@@ -1588,7 +2113,7 @@
       }
     }
 
-    async function loadChapter(index, targetOmakeIdx = 0) {
+    async function loadChapter(index, targetOmakeIdx = 0, restoreScrollY = null) {
       currentIndex = index;
       const ch = chapters[index];
 
@@ -1618,6 +2143,10 @@
           rankingBar.style.display = "none";
         }
       }
+
+      // 考察⑤・⑥用バーのセットアップ
+      setupArchiveBar(ch);
+      updateReturnBar();
 
       // 小説本文読み込み
       document.getElementById("novel-text").innerHTML = "<p>読み込み中...</p>";
@@ -1665,7 +2194,12 @@
       document.getElementById("prev-btn").disabled = (currentIndex === 0);
       document.getElementById("next-btn").disabled = (currentIndex === chapters.length - 1);
       renderAccordionToc();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (restoreScrollY !== null) {
+        window.scrollTo({ top: restoreScrollY, behavior: "auto" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
 
     function switchView(type) {
@@ -1675,7 +2209,6 @@
       document.getElementById("content-book").classList.toggle("active", type === 'book');
       document.getElementById("content-lyric").classList.toggle("active", type === 'lyric');
 
-      // 歌詞ページ表示時のみ下固定「この曲いいね！」バーを表示
       const clapBar = document.getElementById("clap-fixed-bar");
       const showFixedLike = (type === 'lyric' && currentHasLyric);
       if (clapBar) {
@@ -1715,6 +2248,7 @@
       loadChapter(0);
       initCounter();
       setupEqualizer();
+      setupArchiveAudioEvents();
     }
     init();
   </script>
