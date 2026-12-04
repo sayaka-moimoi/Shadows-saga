@@ -64,7 +64,6 @@
       margin: 0 auto;
       padding: 20px 16px 100px;
     }
-    /* 下固定バーが増えた時に一番下が隠れないよう余白を自動調整 */
     body.lyric-mode main { padding-bottom: 165px; }
     body.archive-mode main { padding-bottom: 195px; }
     body.has-return-bar main { padding-bottom: 165px; }
@@ -110,16 +109,19 @@
     }
     .audio-song-name { font-size: 0.95rem; font-weight: bold; color: var(--accent-gold); }
 
-    /* ===== 8本バー・インチキレトロイコライザー（タップで秘密のカラーチェンジ！） ===== */
+    /* ===== 8本バー・インチキレトロイコライザー（タップでカラーチェンジ！） ===== */
     .retro-equalizer {
       display: inline-flex;
       align-items: flex-end;
       gap: 2px;
-      height: 18px;
-      margin-left: 6px;
+      height: 20px;
       padding: 2px 4px;
-      border-radius: 3px;
+      margin-left: 4px;
       cursor: pointer;
+      border-radius: 3px;
+    }
+    .retro-equalizer:hover {
+      background: rgba(255, 255, 255, 0.06);
     }
     .eq-bar {
       width: 3px;
@@ -129,23 +131,18 @@
       box-shadow: 0 0 3px rgba(0, 255, 102, 0.5);
       transition: height 0.1s, background 0.2s;
     }
-    /* カラーバリエーション */
-    .retro-equalizer.eq-red .eq-bar {
-      background: #ff2a2a;
-      box-shadow: 0 0 4px rgba(255, 42, 42, 0.75);
-    }
-    .retro-equalizer.eq-gold .eq-bar {
-      background: #ffd700;
-      box-shadow: 0 0 4px rgba(255, 215, 0, 0.75);
-    }
-    .retro-equalizer.eq-rainbow .bar-1 { background: #ff3b3b; box-shadow: 0 0 4px #ff3b3b; }
-    .retro-equalizer.eq-rainbow .bar-2 { background: #ff9900; box-shadow: 0 0 4px #ff9900; }
-    .retro-equalizer.eq-rainbow .bar-3 { background: #ffee00; box-shadow: 0 0 4px #ffee00; }
-    .retro-equalizer.eq-rainbow .bar-4 { background: #00ff66; box-shadow: 0 0 4px #00ff66; }
-    .retro-equalizer.eq-rainbow .bar-5 { background: #00e5ff; box-shadow: 0 0 4px #00e5ff; }
-    .retro-equalizer.eq-rainbow .bar-6 { background: #3b82f6; box-shadow: 0 0 4px #3b82f6; }
-    .retro-equalizer.eq-rainbow .bar-7 { background: #a855f7; box-shadow: 0 0 4px #a855f7; }
-    .retro-equalizer.eq-rainbow .bar-8 { background: #ff4dd2; box-shadow: 0 0 4px #ff4dd2; }
+    /* カラーモード①：虹色ゲーミング */
+    .retro-equalizer.eq-rainbow .bar-1 { background: #ff4d4d; box-shadow: 0 0 4px #ff4d4d; }
+    .retro-equalizer.eq-rainbow .bar-2 { background: #ff944d; box-shadow: 0 0 4px #ff944d; }
+    .retro-equalizer.eq-rainbow .bar-3 { background: #ffd24d; box-shadow: 0 0 4px #ffd24d; }
+    .retro-equalizer.eq-rainbow .bar-4 { background: #4dff88; box-shadow: 0 0 4px #4dff88; }
+    .retro-equalizer.eq-rainbow .bar-5 { background: #4dd2ff; box-shadow: 0 0 4px #4dd2ff; }
+    .retro-equalizer.eq-rainbow .bar-6 { background: #4d79ff; box-shadow: 0 0 4px #4d79ff; }
+    .retro-equalizer.eq-rainbow .bar-7 { background: #b84dff; box-shadow: 0 0 4px #b84dff; }
+    .retro-equalizer.eq-rainbow .bar-8 { background: #ff4da6; box-shadow: 0 0 4px #ff4da6; }
+    /* カラーモード②：紅＆金メタルモード */
+    .retro-equalizer.eq-crimson .eq-bar:nth-child(odd) { background: #ff2a2a; box-shadow: 0 0 5px #ff2a2a; }
+    .retro-equalizer.eq-crimson .eq-bar:nth-child(even) { background: #ffd700; box-shadow: 0 0 5px #ffd700; }
 
     .retro-equalizer.playing .bar-1 { animation: eqAnim1 0.36s infinite alternate ease-in-out; }
     .retro-equalizer.playing .bar-2 { animation: eqAnim2 0.28s 0.10s infinite alternate ease-in-out; }
@@ -560,31 +557,30 @@
       color: #888;
       margin-bottom: 10px;
     }
-    .kiriban-bbs-wrap {
-      margin-bottom: 18px;
-    }
-    .btn-bbs-kakiko {
-      background: #1e1e2b;
-      border: 1px solid var(--accent-gold);
+    /* 【新機能】なんちゃってBBS工事中 */
+    .btn-bbs-fake {
+      background: #1f1f2c;
+      border: 1px dashed var(--accent-gold);
       color: var(--accent-gold);
       padding: 6px 16px;
       border-radius: 16px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: bold;
       cursor: pointer;
     }
-    .btn-bbs-kakiko:hover {
+    .btn-bbs-fake:hover {
       background: var(--accent-gold);
       color: #000;
     }
-    .kiriban-bbs-msg {
+    .fake-bbs-msg {
       margin-top: 10px;
-      background: #0d0d14;
-      border: 1px dashed #ff9900;
-      color: #ffd43b;
       padding: 10px 12px;
+      background: #101018;
+      border: 1px solid var(--accent-red);
       border-radius: 6px;
-      font-size: 0.82rem;
+      color: #ffd700;
+      font-size: 0.85rem;
+      font-weight: bold;
       line-height: 1.6;
       animation: popIn 0.2s ease;
     }
@@ -1083,9 +1079,9 @@
       <div class="kiriban-row-4" id="kiriban-num">【xxxよんよん】人目</div>
       <div class="kiriban-row-5">のキツネ様DEATH！！🤘🦊</div>
       <div class="kiriban-row-6">BBSにメッセージをカキコしてネ.ᐟ(嘘)</div>
-      <div class="kiriban-bbs-wrap">
-        <button class="btn-bbs-kakiko" onclick="clickFakeBbs()">✍️ BBSにカキコする</button>
-        <div id="kiriban-bbs-msg" class="kiriban-bbs-msg" style="display: none;"></div>
+      <div style="margin-bottom: 14px;">
+        <button class="btn-bbs-fake" onclick="showFakeBBS()">✍️ BBSにカキコする</button>
+        <div id="fake-bbs-msg" class="fake-bbs-msg" style="display: none;"></div>
       </div>
       <button class="btn-kiriban-close" onclick="closeKiribanModal()">閉じる</button>
     </div>
@@ -1157,7 +1153,7 @@
           <span class="audio-badge">BGM</span>
           <span class="audio-song-name" id="song-name">曲名</span>
           <!-- 8本バー・インチキレトロイコライザー（タップでカラーチェンジ！） -->
-          <div class="retro-equalizer" id="retro-eq" onclick="cycleEqColor()" title="タップでLEDカラー変更！">
+          <div class="retro-equalizer" id="retro-eq" onclick="cycleEqualizerColor()" title="タップでカラーチェンジ！">
             <span class="eq-bar bar-1"></span>
             <span class="eq-bar bar-2"></span>
             <span class="eq-bar bar-3"></span>
@@ -1250,10 +1246,17 @@
   </div>
 
   <script>
-    // ===== 🎛️ カウンター・キリ番カスタマイズ設定 =====
-    const COUNTER_START_NUM = 144;   // スタート数字（例：144 なら 000144 から開始）
-    const KIRIBAN_INTERVAL  = 2;     // 0 or 100:普通に1ずつ(100回置き44) / 1:毎回44 / 2:交互 / 3:3回に1回 / 4:4回に1回…
-    const COUNTER_KEY_VER   = "v2";  // テスト後にスタート数字からやり直したい時は "v3" 等に変更
+    // =========================================================
+    // 🎛️ カウンター ＆ キリ番 カスタマイズ設定（お好みで書き換えOK！）
+    // =========================================================
+    const COUNTER_START_NUM = 144;  // スタート数字（例：144 なら 000144 から開始）
+    const KIRIBAN_INTERVAL  = 2;    // キリ番の頻度：
+                                    //   0 (または 100) = 普通に1ずつ増えて100回おきに44
+                                    //   1              = 100ずつ増えて「毎回」44
+                                    //   2              = 100ずつ増えて「2回に1回（交互）」44
+                                    //   3              = 100ずつ増えて「3回に1回」44
+                                    //   4              = 100ずつ増えて「4回に1回」44 ...
+    const COUNTER_KEY_VER   = "v2"; // カウントをスタート数字に戻したい時は "v3" 等に変更
 
     const chapters = [
       // ----------------- 第１巻 -----------------
@@ -1412,9 +1415,9 @@
     let currentView = 'book';
     let currentHasLyric = false;
 
-    // 文字サイズ：中 → 大 → 老 → 極細 → 小 → 中
-    const fontSizes = ["0.8rem", "1.0rem", "1.25rem", "1.55rem", "0.62rem"];
-    const fontSizeLabels = ["小", "中", "大", "老", "極細"];
+    // 文字サイズ：小 / 中 / 大 / (老) / (極細)
+    const fontSizes = ["0.8rem", "1.0rem", "1.2rem", "1.5rem", "0.58rem"];
+    const fontSizeLabels = ["小", "中", "大", "(老)", "(極細)"];
     let currentFontSizeIdx = 1;
 
     function getAlbumGroup(vol) {
@@ -1521,13 +1524,12 @@
       "\\m/(>_<)\\m/ ｷﾀｰ!!"
     ];
 
-    // ===== なんちゃってBBS工事中ネタメッセージ =====
-    const bbsErrorMessages = [
-      "🚧 ただいまBBS工事中DEATH！ 🚧<br>（※管理人のサヤメタが干し芋を食べていて復旧の目処が立っておりません）",
-      "🚧 404 Not Found 🚧<br>（※モモちゃんがお茶をこぼしてサーバーが水没しました🍵💦）",
-      "🚧 メンテナンス中DEATH！ 🚧<br>（※モアメタルが大食いチャレンジ中のため回線が混雑しています！(っ◞‸◟c)🍰）",
-      "🚧 アクセス制限中 🚧<br>（※かいとん。姐さんがサーバー室で辛麺を啜っているため立入禁止です🌶️）",
-      "🚧 通信エラー（嘘） 🚧<br>（※ルマンドXの爪がLANケーブルを切断しました！ カニ折で修復中…🦀✂️）"
+    // ===== なんちゃってBBS工事中メッセージ =====
+    const fakeBBSMessages = [
+      "🚧 ただいまBBS工事中DEATH！ 🚧<br><span style='font-size:0.75rem; color:#ccc;'>（※管理人のサヤメタが干し芋を食べていて復旧の目処が立っていません）</span>",
+      "🚧 ただいまBBS工事中DEATH！ 🚧<br><span style='font-size:0.75rem; color:#ccc;'>（※回らないお寿司の予約が優先されたため、工事は延期されました）</span>",
+      "🚧 ただいまBBS工事中DEATH！ 🚧<br><span style='font-size:0.75rem; color:#ccc;'>（※ルマンドXの爪でサーバーのケーブルが切断されました）</span>",
+      "🚧 ただいまBBS工事中DEATH！ 🚧<br><span style='font-size:0.75rem; color:#ccc;'>（※カニの折り紙を1000羽折ったら開通する予定です）</span>"
     ];
 
     // ===== 曲別いいね！お礼ランダムメッセージ（本編・外伝・メイト仲間オマージュ全23種） =====
@@ -1559,18 +1561,6 @@
 
     let currentVisitorCount = 0;
     let currentSongLikes = 0;
-    let eqColorIdx = 0;
-    const eqColorClasses = ["", "eq-red", "eq-gold", "eq-rainbow"];
-
-    function cycleEqColor() {
-      eqColorIdx = (eqColorIdx + 1) % eqColorClasses.length;
-      const eq = document.getElementById("retro-eq");
-      if (!eq) return;
-      eqColorClasses.forEach(c => { if (c) eq.classList.remove(c); });
-      if (eqColorClasses[eqColorIdx]) {
-        eq.classList.add(eqColorClasses[eqColorIdx]);
-      }
-    }
 
     function getCurrentSongKey() {
       const ch = chapters[currentIndex];
@@ -1584,11 +1574,14 @@
       return "";
     }
 
-    // ===== カウンター＆キリ番起動（任意スタート・任意間隔対応） =====
+    // ===== カウンター＆キリ番起動 =====
     async function initCounter() {
       let rawCount = 1;
+      const visitKey = `${KEY_PREFIX}visits_${COUNTER_KEY_VER}`;
+      const localStorageKey = `shadows_saga_visits_${COUNTER_KEY_VER}`;
+
       try {
-        const res = await fetch(`${COUNT_API_BASE}/hit/${KEY_PREFIX}visits_${COUNTER_KEY_VER}`);
+        const res = await fetch(`${COUNT_API_BASE}/hit/${visitKey}`);
         if (res.ok) {
           const data = await res.json();
           rawCount = parseInt(data.value, 10) || 1;
@@ -1596,31 +1589,31 @@
           throw new Error("API Error");
         }
       } catch (e) {
-        let localCount = parseInt(localStorage.getItem("shadows_saga_visits_" + COUNTER_KEY_VER) || "0", 10);
+        let localCount = parseInt(localStorage.getItem(localStorageKey) || "0", 10);
         localCount++;
-        localStorage.setItem("shadows_saga_visits_" + COUNTER_KEY_VER, localCount);
+        localStorage.setItem(localStorageKey, localCount);
         rawCount = localCount;
       }
 
-      if (KIRIBAN_INTERVAL === 0 || KIRIBAN_INTERVAL >= 100) {
-        // 普通に1ずつカウントアップ（100回置きに44が来る）
+      // カスタマイズ設定に応じたカウント計算
+      if (KIRIBAN_INTERVAL === 0 || KIRIBAN_INTERVAL === 100) {
+        // 0 または 100：普通に1ずつ増えて100回おきに44
         currentVisitorCount = COUNTER_START_NUM + (rawCount - 1);
-      } else if (KIRIBAN_INTERVAL === 1) {
-        // 100ずつカウントアップ＆毎回44
-        const startHundred = Math.floor(COUNTER_START_NUM / 100);
-        currentVisitorCount = (startHundred + (rawCount - 1)) * 100 + 44;
       } else {
-        // 100ずつカウントアップ＆N回に1回44（それ以外は44以外のランダム2桁）
+        // 1〜：100ずつ増えて指定間隔ごとに44（それ以外は44以外のランダム）
         const startHundred = Math.floor(COUNTER_START_NUM / 100);
+        const startLastTwo = COUNTER_START_NUM % 100;
+        const currentHundred = startHundred + (rawCount - 1);
         const isKiribanTurn = ((rawCount - 1) % KIRIBAN_INTERVAL === 0);
+
         let lastTwo;
         if (isKiribanTurn) {
-          lastTwo = 44;
+          lastTwo = startLastTwo;
         } else {
           lastTwo = Math.floor(Math.random() * 99);
           if (lastTwo >= 44) lastTwo++;
         }
-        currentVisitorCount = (startHundred + (rawCount - 1)) * 100 + lastTwo;
+        currentVisitorCount = currentHundred * 100 + lastTwo;
       }
 
       const countStr = String(currentVisitorCount).padStart(6, "0");
@@ -1629,7 +1622,7 @@
         digitsContainer.innerHTML = countStr.split("").map(d => `<span class="counter-digit">${d}</span>`).join("");
       }
 
-      const sessionKey = "kiriban_shown_" + COUNTER_KEY_VER + "_" + rawCount;
+      const sessionKey = `kiriban_shown_${COUNTER_KEY_VER}_${rawCount}`;
       if (currentVisitorCount % 100 === 44 && !sessionStorage.getItem(sessionKey)) {
         sessionStorage.setItem(sessionKey, "true");
         showKiribanModal();
@@ -1640,9 +1633,17 @@
       document.getElementById("kiriban-num").innerText = "【xxxよんよん】人目";
       const randomAA = kiribanAAList[Math.floor(Math.random() * kiribanAAList.length)];
       document.getElementById("kiriban-aa-text").innerText = randomAA;
-      const bbsMsg = document.getElementById("kiriban-bbs-msg");
-      if (bbsMsg) bbsMsg.style.display = "none";
+      const fakeMsg = document.getElementById("fake-bbs-msg");
+      if (fakeMsg) fakeMsg.style.display = "none";
       document.getElementById("kiriban-modal").style.display = "flex";
+    }
+
+    function showFakeBBS() {
+      const fakeMsg = document.getElementById("fake-bbs-msg");
+      if (!fakeMsg) return;
+      const chosen = fakeBBSMessages[Math.floor(Math.random() * fakeBBSMessages.length)];
+      fakeMsg.innerHTML = chosen;
+      fakeMsg.style.display = "block";
     }
 
     function closeKiribanModal() {
@@ -1653,12 +1654,15 @@
       showKiribanModal();
     }
 
-    function clickFakeBbs() {
-      const bbsMsg = document.getElementById("kiriban-bbs-msg");
-      if (!bbsMsg) return;
-      const msg = bbsErrorMessages[Math.floor(Math.random() * bbsErrorMessages.length)];
-      bbsMsg.innerHTML = msg;
-      bbsMsg.style.display = "block";
+    // ===== イコライザーのカラーチェンジ =====
+    let eqColorMode = 0; // 0: レトロ緑, 1: 虹色ゲーミング, 2: 紅＆金メタル
+    function cycleEqualizerColor() {
+      const eq = document.getElementById("retro-eq");
+      if (!eq) return;
+      eqColorMode = (eqColorMode + 1) % 3;
+      eq.classList.remove("eq-rainbow", "eq-crimson");
+      if (eqColorMode === 1) eq.classList.add("eq-rainbow");
+      else if (eqColorMode === 2) eq.classList.add("eq-crimson");
     }
 
     // ===== 曲ごとの「いいね！」カウント取得 ＆ 送信 =====
@@ -1869,3 +1873,692 @@
           <div class="ranking-left">
             <div class="${rankClass}">${rankLabel}</div>
             <div class="rank-song-info">
+              <div class="rank-song-name">${item.name}</div>
+              <div class="rank-song-sub">${item.sub}</div>
+            </div>
+          </div>
+          <div class="rank-likes">👏 ${item.likes}</div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    // ===== 考察⑤・⑥専用 下固定聴き比べ＆資料ビューア =====
+    let currentArchiveTrackIdx = 0;
+    let currentArchiveLyricMode = 0;
+    let currentArchiveNovelIdx = 0;
+    let returnArchiveIndex = null;
+    let returnArchiveLabel = "";
+    let returnArchiveScrollY = 0;
+
+    function setupArchiveBar(ch) {
+      const bar = document.getElementById("archive-fixed-bar");
+      const player = document.getElementById("archive-audio-player");
+
+      if (!ch.archiveTools) {
+        if (player) {
+          player.pause();
+          player.removeAttribute("src");
+          player.load();
+        }
+        bar.style.display = "none";
+        document.body.classList.remove("archive-mode");
+        return;
+      }
+
+      bar.style.display = "block";
+      document.body.classList.add("archive-mode");
+      currentArchiveTrackIdx = 0;
+
+      const firstTrack = ch.archiveTools.tracks[0];
+      if (firstTrack && player) {
+        player.src = firstTrack.mp3;
+        player.load();
+      }
+      renderArchiveTrackButtons();
+    }
+
+    function renderArchiveTrackButtons() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+
+      const player = document.getElementById("archive-audio-player");
+      const isPlaying = player && !player.paused && !player.ended && player.currentSrc;
+
+      const buildButtons = (containerId) => {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = "";
+        ch.archiveTools.tracks.forEach((tr, idx) => {
+          const isActive = (idx === currentArchiveTrackIdx);
+          const isThisPlaying = isActive && isPlaying;
+          const btn = document.createElement("button");
+          btn.className = "archive-track-btn" + (isActive ? " active" : "") + (isThisPlaying ? " playing" : "");
+          btn.innerText = (isThisPlaying ? "⏸ " : "▶ ") + tr.label;
+          btn.onclick = () => toggleArchiveTrack(idx);
+          container.appendChild(btn);
+        });
+      };
+
+      buildButtons("archive-track-btns");
+      buildButtons("archive-lyric-play-btns");
+      buildButtons("archive-novel-play-btns");
+    }
+
+    function toggleArchiveTrack(tIdx) {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+      const track = ch.archiveTools.tracks[tIdx];
+      const player = document.getElementById("archive-audio-player");
+      if (!track || !player) return;
+
+      if (currentArchiveTrackIdx === tIdx && player.src) {
+        if (player.paused) {
+          player.play().catch(() => {});
+        } else {
+          player.pause();
+        }
+      } else {
+        currentArchiveTrackIdx = tIdx;
+        player.src = track.mp3;
+        player.load();
+        player.play().catch(() => {});
+      }
+      renderArchiveTrackButtons();
+    }
+
+    function setupArchiveAudioEvents() {
+      const player = document.getElementById("archive-audio-player");
+      if (!player) return;
+      player.addEventListener("play", renderArchiveTrackButtons);
+      player.addEventListener("pause", renderArchiveTrackButtons);
+      player.addEventListener("ended", renderArchiveTrackButtons);
+    }
+
+    // ----- 歌詞／鏡像比較モーダル -----
+    function openArchiveLyricModal() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+
+      const tools = ch.archiveTools;
+      const tabsEl = document.getElementById("archive-lyric-tabs");
+      const titleEl = document.getElementById("archive-lyric-title");
+
+      titleEl.innerText = tools.compareMode ? "📜 歌詞比較：影折 vs 光折" : `📜 ${tools.tracks[0].title}`;
+
+      if (tools.tracks.length > 1 || tools.compareMode) {
+        tabsEl.style.display = "flex";
+        currentArchiveLyricMode = tools.compareMode ? "compare" : 0;
+      } else {
+        tabsEl.style.display = "none";
+        currentArchiveLyricMode = 0;
+      }
+
+      renderArchiveTrackButtons();
+      renderArchiveLyricModal();
+      document.getElementById("archive-lyric-modal").style.display = "flex";
+    }
+
+    function closeArchiveLyricModal() {
+      document.getElementById("archive-lyric-modal").style.display = "none";
+    }
+
+    async function renderArchiveLyricModal() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+      const tools = ch.archiveTools;
+
+      const tabsEl = document.getElementById("archive-lyric-tabs");
+      tabsEl.innerHTML = "";
+      tools.tracks.forEach((tr, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "rank-tab-btn" + (currentArchiveLyricMode === idx ? " active" : "");
+        btn.innerText = tr.label;
+        btn.onclick = () => { currentArchiveLyricMode = idx; renderArchiveLyricModal(); };
+        tabsEl.appendChild(btn);
+      });
+      if (tools.compareMode && tools.tracks.length >= 2) {
+        const cmpBtn = document.createElement("button");
+        cmpBtn.className = "rank-tab-btn" + (currentArchiveLyricMode === "compare" ? " active" : "");
+        cmpBtn.innerText = "⚔️ 鏡像対比 (左右比較)";
+        cmpBtn.onclick = () => { currentArchiveLyricMode = "compare"; renderArchiveLyricModal(); };
+        tabsEl.appendChild(cmpBtn);
+      }
+
+      const bodyEl = document.getElementById("archive-lyric-body");
+      bodyEl.innerHTML = "<p style='text-align:center;'>読み込み中...</p>";
+
+      if (currentArchiveLyricMode === "compare" && tools.tracks.length >= 2) {
+        const [rawA, rawB] = await Promise.all([
+          fetchText("lyrics/" + tools.tracks[0].lyricFile),
+          fetchText("lyrics/" + tools.tracks[1].lyricFile)
+        ]);
+        bodyEl.innerHTML = `
+          <div class="archive-compare-grid">
+            <div class="archive-compare-col">
+              <div class="archive-compare-badge badge-shadow">${tools.tracks[0].label}</div>
+              ${parseCustomMarkup(rawA, "align-center")}
+            </div>
+            <div class="archive-compare-col">
+              <div class="archive-compare-badge badge-light">${tools.tracks[1].label}</div>
+              ${parseCustomMarkup(rawB, "align-center")}
+            </div>
+          </div>
+        `;
+      } else {
+        const tr = tools.tracks[typeof currentArchiveLyricMode === "number" ? currentArchiveLyricMode : 0];
+        const raw = await fetchText("lyrics/" + tr.lyricFile);
+        bodyEl.innerHTML = parseCustomMarkup(raw, "align-center");
+      }
+      bodyEl.scrollTop = 0;
+    }
+
+    // ----- 登場シーン抽出ヘルパー -----
+    function extractSceneFromNovel(rawText, rule) {
+      if (!rawText || !rule || !rule.startRegex) return null;
+      const normalized = rawText.replace(/\r\n/g, "\n");
+      const match = normalized.match(rule.startRegex);
+      if (!match) return null;
+
+      let sliced = normalized.substring(match.index);
+
+      const nextTagIdx = sliced.search(/\n---/);
+      if (nextTagIdx !== -1) {
+        sliced = sliced.substring(0, nextTagIdx);
+      }
+
+      if (rule.endPhrase) {
+        const endIdx = sliced.indexOf(rule.endPhrase);
+        if (endIdx !== -1) {
+          const lineEnd = sliced.indexOf("\n", endIdx);
+          sliced = (lineEnd !== -1) ? sliced.substring(0, lineEnd) : sliced;
+        }
+      }
+
+      return sliced.trim();
+    }
+
+    // ----- 『出没自在。』歌詞の10連抽出ヘルパー -----
+    function extractKaitonStanzas(rawLyric) {
+      if (!rawLyric) return [];
+      const normalized = rawLyric.replace(/\r\n/g, "\n");
+      const cleanText = normalized
+        .split("\n")
+        .filter(line => !line.startsWith("---"))
+        .join("\n");
+      const blocks = cleanText.split(/\n\s*\n/);
+      return blocks
+        .map(b => b.trim())
+        .filter(b => b.includes("かいとん。かいとん。"));
+    }
+
+    // ----- 関連本編モーダル -----
+    function openArchiveNovelModal() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools || !ch.archiveTools.relatedChapters) return;
+      currentArchiveNovelIdx = 0;
+      renderArchiveTrackButtons();
+      renderArchiveNovelModal();
+      document.getElementById("archive-novel-modal").style.display = "flex";
+    }
+
+    function closeArchiveNovelModal() {
+      document.getElementById("archive-novel-modal").style.display = "none";
+    }
+
+    async function renderArchiveNovelModal() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+      const tools = ch.archiveTools;
+      const relList = tools.relatedChapters;
+
+      const tabsEl = document.getElementById("archive-novel-tabs");
+      const jumpBtn = document.getElementById("btn-jump-chapter");
+      const bodyEl = document.getElementById("archive-novel-body");
+      bodyEl.innerHTML = "<p style='text-align:center;'>読み込み中...</p>";
+
+      if (tools.kaitonCompareMode) {
+        document.getElementById("archive-novel-title").innerText = "🕵️‍♀️ かいとん。歌詞 × 本編 対比";
+        tabsEl.style.display = "none";
+        jumpBtn.style.display = "none";
+
+        const [rawLyric, ...allNovelTexts] = await Promise.all([
+          fetchText("lyrics/" + tools.tracks[0].lyricFile),
+          ...relList.map(rel => fetchText("novel/" + rel.novelFile))
+        ]);
+
+        const stanzas = extractKaitonStanzas(rawLyric);
+        let html = "";
+
+        relList.forEach((rel, idx) => {
+          const stanza = stanzas[idx];
+          const extracted = extractSceneFromNovel(allNovelTexts[idx], rel);
+          const contentHtml = extracted
+            ? parseCustomMarkup("---白左\n" + extracted, "align-left")
+            : parseCustomMarkup(allNovelTexts[idx], "align-left");
+
+          const lyricHtml = stanza
+            ? `<div class="kaiton-lyric-text">${stanza}</div>`
+            : `<div class="kaiton-lyric-none">♪ 歌詞にはない特別シーン</div>`;
+
+          html += `
+            <div class="kaiton-pair-card">
+              <div class="kaiton-lyric-col">
+                <div>
+                  <div class="kaiton-chapter-label">◆ ${rel.label}</div>
+                  ${lyricHtml}
+                </div>
+                <button class="kaiton-jump-btn" onclick="jumpToSpecificNovelFile('${rel.novelFile}')">📖 この章へ →</button>
+              </div>
+              <div class="kaiton-novel-col">
+                ${contentHtml}
+              </div>
+            </div>
+          `;
+        });
+
+        bodyEl.innerHTML = html;
+        bodyEl.scrollTop = 0;
+        return;
+      }
+
+      tabsEl.style.display = "flex";
+      jumpBtn.style.display = "inline-block";
+      tabsEl.innerHTML = "";
+      relList.forEach((rel, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "archive-chip-btn" + (currentArchiveNovelIdx === idx ? " active" : "");
+        btn.innerText = rel.label;
+        btn.onclick = () => { currentArchiveNovelIdx = idx; renderArchiveNovelModal(); };
+        tabsEl.appendChild(btn);
+      });
+
+      const currentRel = relList[currentArchiveNovelIdx];
+      document.getElementById("archive-novel-title").innerText = `📖 本編資料：${currentRel.label}`;
+
+      const raw = await fetchText("novel/" + currentRel.novelFile);
+      bodyEl.innerHTML = parseCustomMarkup(raw, "align-left");
+      bodyEl.scrollTop = 0;
+    }
+
+    function jumpToSpecificNovelFile(novelFile) {
+      const ch = chapters[currentIndex];
+      if (!ch) return;
+      const targetIdx = chapters.findIndex(c => c.novelFile === novelFile);
+      if (targetIdx === -1) return;
+
+      returnArchiveIndex = currentIndex;
+      returnArchiveLabel = ch.title.split("：")[0];
+      returnArchiveScrollY = window.scrollY;
+
+      closeArchiveNovelModal();
+      loadChapter(targetIdx);
+      switchView("book");
+    }
+
+    function jumpToSelectedChapter() {
+      const ch = chapters[currentIndex];
+      if (!ch || !ch.archiveTools) return;
+      const rel = ch.archiveTools.relatedChapters[currentArchiveNovelIdx];
+      if (!rel) return;
+      jumpToSpecificNovelFile(rel.novelFile);
+    }
+
+    function updateReturnBar() {
+      const bar = document.getElementById("return-fixed-bar");
+      const btn = document.getElementById("btn-return-archive");
+      if (returnArchiveIndex !== null && currentIndex !== returnArchiveIndex) {
+        btn.innerText = `↩ ${returnArchiveLabel}へ戻る`;
+        bar.style.display = "flex";
+        document.body.classList.add("has-return-bar");
+      } else {
+        if (currentIndex === returnArchiveIndex) {
+          returnArchiveIndex = null;
+        }
+        bar.style.display = "none";
+        document.body.classList.remove("has-return-bar");
+      }
+    }
+
+    async function returnToArchive() {
+      if (returnArchiveIndex === null) return;
+      const targetIdx = returnArchiveIndex;
+      const targetScroll = returnArchiveScrollY;
+      returnArchiveIndex = null;
+      await loadChapter(targetIdx, 0, targetScroll);
+    }
+
+    function dismissReturnBar() {
+      returnArchiveIndex = null;
+      updateReturnBar();
+    }
+
+    async function fetchText(path) {
+      try {
+        const res = await fetch(path);
+        if (!res.ok) throw new Error("Not Found");
+        return await res.text();
+      } catch (err) {
+        return `⚠️ テキストファイル（${path}）がまだアップロードされていません。GitHubの該当フォルダに置いてください。`;
+      }
+    }
+
+    function renderAccordionToc() {
+      const container = document.getElementById("accordion-toc");
+      container.innerHTML = "";
+      const groups = {};
+      chapters.forEach((ch, idx) => {
+        if (!groups[ch.vol]) groups[ch.vol] = [];
+        groups[ch.vol].push({ ch, idx });
+      });
+
+      Object.keys(groups).forEach(volName => {
+        const header = document.createElement("div");
+        header.className = "accordion-header";
+        header.innerHTML = `<span>▶ ${volName}</span><span style="font-size:0.75rem;">▼</span>`;
+        
+        const content = document.createElement("ul");
+        content.className = "accordion-content";
+        if (chapters[currentIndex].vol === volName) {
+          content.classList.add("open");
+          header.querySelector("span:first-child").innerText = `▼ ${volName}`;
+        }
+
+        header.onclick = () => {
+          content.classList.toggle("open");
+          header.querySelector("span:first-child").innerText = content.classList.contains("open") ? `▼ ${volName}` : `▶ ${volName}`;
+        };
+
+        groups[volName].forEach(item => {
+          const li = document.createElement("li");
+          li.className = "toc-item" + (item.idx === currentIndex ? " active" : "");
+          li.innerText = item.ch.title;
+          li.onclick = () => { loadChapter(item.idx); toggleSidebar(); };
+          content.appendChild(li);
+        });
+
+        container.appendChild(header);
+        container.appendChild(content);
+      });
+    }
+
+    function renderTrackGrid() {
+      const grid = document.getElementById("track-grid");
+      const header = document.getElementById("tracklist-header");
+      grid.innerHTML = "";
+      const currentGroup = getAlbumGroup(chapters[currentIndex].vol);
+
+      if (currentGroup === "vol1") {
+        header.innerHTML = "💿 ファーストアルバム<br>Dawn Beyond Shadows";
+      } else if (currentGroup === "vol2") {
+        header.innerHTML = "💿 セカンドアルバム<br>Shadows of Rebellion";
+      } else {
+        header.innerHTML = "💿 収録曲リスト";
+      }
+
+      chapters.forEach((ch, idx) => {
+        if (getAlbumGroup(ch.vol) === currentGroup) {
+          if (ch.isOmake && ch.omakeTracks) {
+            ch.omakeTracks.forEach((track, tIdx) => {
+              const isCurrent = (idx === currentIndex && currentOmakeIndex === tIdx);
+              const btn = document.createElement("div");
+              btn.className = "link-item-btn" + (isCurrent ? " current" : "");
+              btn.onclick = () => {
+                loadChapter(idx, tIdx);
+                switchView('lyric');
+              };
+              btn.innerHTML = `<span>🎵 ${track.name}</span><span style="font-size:0.75rem;color:#888;">おまけ</span>`;
+              grid.appendChild(btn);
+            });
+          } else if (ch.song && ch.song.trim() !== "") {
+            const btn = document.createElement("div");
+            btn.className = "link-item-btn" + (idx === currentIndex ? " current" : "");
+            btn.onclick = () => { loadChapter(idx); switchView('lyric'); };
+            btn.innerHTML = `<span>🎵 ${ch.song}</span><span style="font-size:0.75rem;color:#888;">${ch.title.split(' ')[0]}</span>`;
+            grid.appendChild(btn);
+          }
+        }
+      });
+    }
+
+    function renderChapterGrid() {
+      const grid = document.getElementById("chapter-grid");
+      const header = document.getElementById("book-chapter-header");
+      grid.innerHTML = "";
+      const currentGroup = getAlbumGroup(chapters[currentIndex].vol);
+
+      if (currentGroup === "vol1") {
+        header.innerText = "📖 第１巻 章一覧（タップで移動）";
+      } else if (currentGroup === "vol2") {
+        header.innerText = "📖 第２巻 章一覧（タップで移動）";
+      } else if (currentGroup === "review") {
+        header.innerText = "📖 考察アーカイブ一覧（タップで移動）";
+      } else {
+        header.innerText = "📖 一覧（タップで移動）";
+      }
+
+      chapters.forEach((ch, idx) => {
+        if (getAlbumGroup(ch.vol) === currentGroup) {
+          const btn = document.createElement("div");
+          btn.className = "link-item-btn" + (idx === currentIndex ? " current" : "");
+          btn.onclick = () => { loadChapter(idx); switchView('book'); };
+          btn.innerHTML = `<span>${ch.title}</span><span style="font-size:0.75rem;color:var(--accent-gold);">読む →</span>`;
+          grid.appendChild(btn);
+        }
+      });
+    }
+
+    async function selectOmakeTrack(tIdx) {
+      currentOmakeIndex = tIdx;
+      const ch = chapters[currentIndex];
+      if (!ch.isOmake || !ch.omakeTracks) return;
+
+      const track = ch.omakeTracks[tIdx];
+
+      document.querySelectorAll(".omake-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === tIdx);
+      });
+
+      document.getElementById("song-name").innerText = track.name;
+
+      const eq = document.getElementById("retro-eq");
+      if (eq) eq.classList.remove("playing");
+      closeClapPopup();
+
+      const audioCard = document.getElementById("audio-card");
+      const rankingBar = document.getElementById("ranking-bar");
+      const player = document.getElementById("audio-player");
+      const status = document.getElementById("audio-status");
+      if (track.mp3 && track.mp3.trim() !== "") {
+        audioCard.style.display = "block";
+        rankingBar.style.display = "block";
+        player.src = track.mp3;
+        player.style.display = "block";
+        status.innerText = "";
+        player.load();
+      } else {
+        player.pause();
+        player.removeAttribute("src");
+        player.load();
+        audioCard.style.display = "none";
+        rankingBar.style.display = "none";
+      }
+
+      const lyrics = await fetchText("lyrics/" + track.file);
+      document.getElementById("lyrics-text").innerHTML = parseCustomMarkup(lyrics, "align-center");
+
+      loadSongLikeCount();
+      renderTrackGrid();
+    }
+
+    function renderOmakeSelector(ch) {
+      const selector = document.getElementById("omake-selector");
+      selector.innerHTML = "";
+      if (!ch.isOmake || !ch.omakeTracks) {
+        selector.style.display = "none";
+        return;
+      }
+      selector.style.display = "flex";
+
+      ch.omakeTracks.forEach((track, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "omake-btn" + (idx === currentOmakeIndex ? " active" : "");
+        btn.innerText = track.name;
+        btn.onclick = () => selectOmakeTrack(idx);
+        selector.appendChild(btn);
+      });
+    }
+
+    function updateFooterNavLabels() {
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      if (currentView === 'book') {
+        prevBtn.innerText = "← 前の章";
+        nextBtn.innerText = "次の章 →";
+      } else {
+        prevBtn.innerText = "← 前の曲";
+        nextBtn.innerText = "次の曲 →";
+      }
+    }
+
+    async function loadChapter(index, targetOmakeIdx = 0, restoreScrollY = null) {
+      currentIndex = index;
+      const ch = chapters[index];
+
+      document.getElementById("vol-tag").innerText = ch.vol;
+      document.getElementById("song-name").innerText = ch.song || "";
+      
+      const audioCard = document.getElementById("audio-card");
+      const rankingBar = document.getElementById("ranking-bar");
+      const player = document.getElementById("audio-player");
+      const status = document.getElementById("audio-status");
+      const eq = document.getElementById("retro-eq");
+      
+      if (eq) eq.classList.remove("playing");
+
+      if (!ch.isOmake) {
+        if (ch.mp3 && ch.mp3.trim() !== "") {
+          audioCard.style.display = "block";
+          rankingBar.style.display = "block";
+          player.src = ch.mp3;
+          player.style.display = "block";
+          status.innerText = "";
+        } else {
+          player.pause();
+          player.removeAttribute("src");
+          player.load();
+          audioCard.style.display = "none";
+          rankingBar.style.display = "none";
+        }
+      }
+
+      setupArchiveBar(ch);
+      updateReturnBar();
+
+      document.getElementById("novel-text").innerHTML = "<p>読み込み中...</p>";
+      const rawNovel = await fetchText("novel/" + ch.novelFile);
+      document.getElementById("novel-text").innerHTML = parseCustomMarkup(rawNovel, "align-left");
+
+      closeClapPopup();
+
+      const viewTabs = document.getElementById("view-tabs");
+      currentHasLyric = Boolean(ch.isOmake || (ch.lyricFile && ch.lyricFile.trim() !== ""));
+
+      if (currentHasLyric) {
+        viewTabs.style.display = "flex";
+        if (ch.isOmake) {
+          renderOmakeSelector(ch);
+          selectOmakeTrack(targetOmakeIdx);
+        } else {
+          document.getElementById("omake-selector").style.display = "none";
+          document.getElementById("lyrics-text").innerText = "読み込み中...";
+          const rawLyric = await fetchText("lyrics/" + ch.lyricFile);
+          document.getElementById("lyrics-text").innerHTML = parseCustomMarkup(rawLyric, "align-center");
+          loadSongLikeCount();
+        }
+        renderTrackGrid();
+        switchView(currentView);
+      } else {
+        viewTabs.style.display = "none";
+        document.getElementById("omake-selector").style.display = "none";
+        document.getElementById("lyrics-text").innerHTML = "";
+        switchView('book');
+      }
+
+      const counterArea = document.getElementById("retro-counter-area");
+      if (ch.isTop) {
+        counterArea.style.display = "flex";
+      } else {
+        counterArea.style.display = "none";
+      }
+
+      renderChapterGrid();
+
+      document.getElementById("prev-btn").disabled = (currentIndex === 0);
+      document.getElementById("next-btn").disabled = (currentIndex === chapters.length - 1);
+      renderAccordionToc();
+
+      if (restoreScrollY !== null) {
+        window.scrollTo({ top: restoreScrollY, behavior: "auto" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function switchView(type) {
+      currentView = type;
+      document.getElementById("tab-book").classList.toggle("active", type === 'book');
+      document.getElementById("tab-lyric").classList.toggle("active", type === 'lyric');
+      document.getElementById("content-book").classList.toggle("active", type === 'book');
+      document.getElementById("content-lyric").classList.toggle("active", type === 'lyric');
+
+      const clapBar = document.getElementById("clap-fixed-bar");
+      const showFixedLike = (type === 'lyric' && currentHasLyric);
+      if (clapBar) {
+        clapBar.style.display = showFixedLike ? "block" : "none";
+      }
+      document.body.classList.toggle("lyric-mode", showFixedLike);
+
+      updateFooterNavLabels();
+    }
+
+    function prevChapter() { if (currentIndex > 0) loadChapter(currentIndex - 1); }
+    function nextChapter() { if (currentIndex < chapters.length - 1) loadChapter(currentIndex + 1); }
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+      document.getElementById("overlay").classList.toggle("open");
+    }
+    function toggleFontSize() {
+      currentFontSizeIdx = (currentFontSizeIdx + 1) % fontSizes.length;
+      const novelEl = document.getElementById("novel-text");
+      const lyricEl = document.getElementById("lyrics-text");
+      novelEl.style.fontSize = fontSizes[currentFontSizeIdx];
+      lyricEl.style.fontSize = fontSizes[currentFontSizeIdx];
+      // (極細)の時は少し細身・引き締め設定にする
+      const weight = (currentFontSizeIdx === 4) ? "300" : "";
+      novelEl.style.fontWeight = weight;
+      lyricEl.style.fontWeight = weight;
+      document.getElementById("font-size-label").innerText = fontSizeLabels[currentFontSizeIdx];
+    }
+
+    function setupEqualizer() {
+      const player = document.getElementById("audio-player");
+      const eq = document.getElementById("retro-eq");
+      if (player && eq) {
+        player.addEventListener("play", () => eq.classList.add("playing"));
+        player.addEventListener("pause", () => eq.classList.remove("playing"));
+        player.addEventListener("ended", () => eq.classList.remove("playing"));
+      }
+    }
+
+    function init() {
+      renderAccordionToc();
+      loadChapter(0);
+      initCounter();
+      setupEqualizer();
+      setupArchiveAudioEvents();
+    }
+    init();
+  </script>
+</body>
+</html>
