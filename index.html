@@ -246,9 +246,11 @@
     .counter-label {
       font-size: 0.75rem;
       color: var(--accent-gold);
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       margin-bottom: 6px;
       font-weight: bold;
+      user-select: none;
+      -webkit-user-select: none;
     }
     .counter-display {
       display: inline-flex;
@@ -557,7 +559,6 @@
       color: #888;
       margin-bottom: 10px;
     }
-    /* 【新機能】なんちゃってBBS工事中 */
     .btn-bbs-fake {
       background: #1f1f2c;
       border: 1px dashed var(--accent-gold);
@@ -715,13 +716,29 @@
       text-overflow: ellipsis;
     }
     .rank-song-sub { font-size: 0.72rem; color: #888; }
+    .rank-stats-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .rank-plays {
+      background: rgba(0, 255, 102, 0.12);
+      border: 1px solid #00cc55;
+      color: #00ff66;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 15px;
+      white-space: nowrap;
+    }
     .rank-likes {
       background: rgba(201, 42, 42, 0.2);
       border: 1px solid var(--accent-red);
       color: #ff8787;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: bold;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 15px;
       white-space: nowrap;
     }
@@ -1108,6 +1125,31 @@
     </div>
   </div>
 
+  <!-- 【新機能】作者用・秘密の楽曲再生数ランキングモーダル -->
+  <div id="secret-play-modal" class="kiriban-overlay" style="display: none;" onclick="if(event.target===this) closeSecretPlayModal();">
+    <div class="ranking-card" style="border-color: #00ff66;">
+      <div class="ranking-header">
+        <div class="ranking-title" style="color: #00ff66;">🕵️‍♀️ 秘密の裏集計：楽曲再生数 (5秒〜)</div>
+        <button class="btn-icon" onclick="closeSecretPlayModal()">✕</button>
+      </div>
+      <div class="ranking-tabs">
+        <button class="rank-tab-btn active" id="srank-tab-all" onclick="switchSecretTab('all')">総合 (全76曲)</button>
+        <button class="rank-tab-btn" id="srank-tab-vol1" onclick="switchSecretTab('vol1')">第１巻 (35曲)</button>
+        <button class="rank-tab-btn" id="srank-tab-vol2" onclick="switchSecretTab('vol2')">第２巻 (41曲)</button>
+      </div>
+      <div class="ranking-tabs">
+        <button class="rank-tab-btn active" id="ssort-play" onclick="switchSecretSort('plays')">🎧 再生数順</button>
+        <button class="rank-tab-btn" id="ssort-like" onclick="switchSecretSort('likes')">👏 いいね順</button>
+      </div>
+      <div class="ranking-status" id="secret-ranking-status">集計中...</div>
+      <div class="ranking-list" id="secret-ranking-list"></div>
+      <div class="ranking-footer">
+        <button class="btn-icon" onclick="openSecretPlayModal(true)">🔄 最新を再集計</button>
+        <button class="btn-kiriban-close" onclick="closeSecretPlayModal()">閉じる</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 考察⑤・⑥用 歌詞／鏡像比較モーダル -->
   <div id="archive-lyric-modal" class="kiriban-overlay" style="display: none;" onclick="if(event.target===this) closeArchiveLyricModal();">
     <div class="ranking-card">
@@ -1183,9 +1225,9 @@
     <div class="view-content active" id="content-book">
       <article class="novel-body" id="novel-text"></article>
 
-      <!-- 90年代レトロアクセスカウンター -->
+      <!-- 90年代レトロアクセスカウンター（ラベル×5回タップで秘密の再生数モーダル！） -->
       <div id="retro-counter-area" class="retro-counter-wrap" style="display: none;">
-        <div class="counter-label">★ TOTAL VISITOR ★</div>
+        <div class="counter-label" id="secret-trigger-label" onclick="handleSecretTap()">★ TOTAL VISITOR(カウント適当) ★</div>
         <div class="counter-display" id="counter-digits" onclick="previewKiriban()" title="タップでキリ番プレビュー！">
           <span class="counter-digit">0</span><span class="counter-digit">0</span><span class="counter-digit">0</span><span class="counter-digit">0</span><span class="counter-digit">0</span><span class="counter-digit">0</span>
         </div>
@@ -1595,12 +1637,9 @@
         rawCount = localCount;
       }
 
-      // カスタマイズ設定に応じたカウント計算
       if (KIRIBAN_INTERVAL === 0 || KIRIBAN_INTERVAL === 100) {
-        // 0 または 100：普通に1ずつ増えて100回おきに44
         currentVisitorCount = COUNTER_START_NUM + (rawCount - 1);
       } else {
-        // 1〜：100ずつ増えて指定間隔ごとに44（それ以外は44以外のランダム）
         const startHundred = Math.floor(COUNTER_START_NUM / 100);
         const startLastTwo = COUNTER_START_NUM % 100;
         const currentHundred = startHundred + (rawCount - 1);
@@ -1655,7 +1694,7 @@
     }
 
     // ===== イコライザーのカラーチェンジ =====
-    let eqColorMode = 0; // 0: レトロ緑, 1: 虹色ゲーミング, 2: 紅＆金メタル
+    let eqColorMode = 0;
     function cycleEqualizerColor() {
       const eq = document.getElementById("retro-eq");
       if (!eq) return;
@@ -1663,6 +1702,213 @@
       eq.classList.remove("eq-rainbow", "eq-crimson");
       if (eqColorMode === 1) eq.classList.add("eq-rainbow");
       else if (eqColorMode === 2) eq.classList.add("eq-crimson");
+    }
+
+    // ===== 【新機能】楽曲再生数の裏計測（5秒以上再生で1カウント） =====
+    const mainPlayTracker = { key: "", seconds: 0, lastTime: 0, counted: false };
+    const archivePlayTracker = { key: "", seconds: 0, lastTime: 0, counted: false };
+
+    function resetPlayTracker(tracker, songKey) {
+      tracker.key = songKey || "";
+      tracker.seconds = 0;
+      tracker.lastTime = 0;
+      tracker.counted = false;
+    }
+
+    async function recordSongPlay(songKey) {
+      if (!songKey) return;
+      const localVal = parseInt(localStorage.getItem("shadows_saga_play_" + songKey) || "0", 10) + 1;
+      localStorage.setItem("shadows_saga_play_" + songKey, localVal);
+
+      try {
+        const res = await fetch(`${COUNT_API_BASE}/hit/${KEY_PREFIX}play_${encodeURIComponent(songKey)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const serverVal = parseInt(data.value, 10);
+          if (!isNaN(serverVal)) {
+            localStorage.setItem("shadows_saga_play_" + songKey, serverVal);
+          }
+        }
+      } catch (e) {
+        // 通信失敗時はローカル値のみ保持
+      }
+    }
+
+    function attachPlayCounter(playerEl, tracker) {
+      if (!playerEl) return;
+      playerEl.addEventListener("timeupdate", () => {
+        if (playerEl.paused || tracker.counted || !tracker.key) return;
+        const now = playerEl.currentTime;
+        const delta = now - tracker.lastTime;
+        if (delta > 0 && delta <= 2.0) {
+          tracker.seconds += delta;
+        }
+        tracker.lastTime = now;
+        if (tracker.seconds >= 5.0) {
+          tracker.counted = true;
+          recordSongPlay(tracker.key);
+        }
+      });
+      playerEl.addEventListener("seeked", () => {
+        tracker.lastTime = playerEl.currentTime;
+      });
+      playerEl.addEventListener("ended", () => {
+        // 最後まで聴き終えたらリピート再生用にリセット
+        tracker.seconds = 0;
+        tracker.lastTime = 0;
+        tracker.counted = false;
+      });
+    }
+
+    // ===== 隠しコマンド：TOTAL VISITOR(カウント適当) ×5回連続タップ =====
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    function handleSecretTap() {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openSecretPlayModal(true);
+        return;
+      }
+      secretTapTimer = setTimeout(() => {
+        secretTapCount = 0;
+      }, 1500);
+    }
+
+    // ===== 作者用・秘密の楽曲再生数ランキングモーダル =====
+    let secretRankingData = [];
+    let currentSecretTab = "all";
+    let currentSecretSort = "plays";
+    let isSecretLoading = false;
+
+    async function fetchSingleSongPlayCount(songKey) {
+      try {
+        const res = await fetch(`${COUNT_API_BASE}/get/${KEY_PREFIX}play_${encodeURIComponent(songKey)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const val = parseInt(data.value, 10) || 0;
+          localStorage.setItem("shadows_saga_play_" + songKey, val);
+          return val;
+        }
+        if (res.status === 404) {
+          return 0;
+        }
+      } catch (e) {
+        // fallback below
+      }
+      return parseInt(localStorage.getItem("shadows_saga_play_" + songKey) || "0", 10);
+    }
+
+    async function openSecretPlayModal(forceRefresh = true) {
+      document.getElementById("secret-play-modal").style.display = "flex";
+      if (isSecretLoading) return;
+      if (!forceRefresh && secretRankingData.length > 0) {
+        renderSecretRankingList();
+        return;
+      }
+
+      isSecretLoading = true;
+      const songs = getAllSongList();
+      const statusEl = document.getElementById("secret-ranking-status");
+      const listEl = document.getElementById("secret-ranking-list");
+      listEl.innerHTML = "";
+
+      const results = [];
+      const batchSize = 8;
+      for (let i = 0; i < songs.length; i += batchSize) {
+        if (document.getElementById("secret-play-modal").style.display === "none") break;
+        const batch = songs.slice(i, i + batchSize);
+        statusEl.innerText = `🕵️‍♀️ 裏集計中... (${Math.min(i + batch.length, songs.length)} / ${songs.length}曲)`;
+        const [playsArr, likesArr] = await Promise.all([
+          Promise.all(batch.map(s => fetchSingleSongPlayCount(s.key))),
+          Promise.all(batch.map(s => fetchSingleSongCount(s.key)))
+        ]);
+        batch.forEach((song, idx) => {
+          results.push({ ...song, plays: playsArr[idx], likes: likesArr[idx], order: i + idx });
+        });
+      }
+
+      isSecretLoading = false;
+      if (results.length === songs.length) {
+        secretRankingData = results;
+        const totalPlays = results.reduce((sum, item) => sum + item.plays, 0);
+        statusEl.innerText = `全${songs.length}曲 集計完了！（総再生数：${totalPlays}回）`;
+        renderSecretRankingList();
+      }
+    }
+
+    function closeSecretPlayModal() {
+      document.getElementById("secret-play-modal").style.display = "none";
+    }
+
+    function switchSecretTab(tab) {
+      currentSecretTab = tab;
+      document.getElementById("srank-tab-all").classList.toggle("active", tab === "all");
+      document.getElementById("srank-tab-vol1").classList.toggle("active", tab === "vol1");
+      document.getElementById("srank-tab-vol2").classList.toggle("active", tab === "vol2");
+      renderSecretRankingList();
+    }
+
+    function switchSecretSort(sortBy) {
+      currentSecretSort = sortBy;
+      document.getElementById("ssort-play").classList.toggle("active", sortBy === "plays");
+      document.getElementById("ssort-like").classList.toggle("active", sortBy === "likes");
+      renderSecretRankingList();
+    }
+
+    function renderSecretRankingList() {
+      const listEl = document.getElementById("secret-ranking-list");
+      if (!listEl || secretRankingData.length === 0) return;
+
+      const filtered = secretRankingData.filter(item => {
+        if (currentSecretTab === "all") return true;
+        return item.group === currentSecretTab;
+      });
+
+      const sorted = [...filtered].sort((a, b) => {
+        if (currentSecretSort === "plays") {
+          if (b.plays !== a.plays) return b.plays - a.plays;
+          if (b.likes !== a.likes) return b.likes - a.likes;
+        } else {
+          if (b.likes !== a.likes) return b.likes - a.likes;
+          if (b.plays !== a.plays) return b.plays - a.plays;
+        }
+        return a.order - b.order;
+      });
+
+      listEl.innerHTML = "";
+      sorted.forEach((item, idx) => {
+        const rank = idx + 1;
+        let rankLabel = `${rank}位`;
+        let rankClass = "rank-num";
+        if (rank === 1) { rankLabel = "👑1位"; rankClass += " rank-1"; }
+        else if (rank === 2) { rankLabel = "🥈2位"; rankClass += " rank-2"; }
+        else if (rank === 3) { rankLabel = "🥉3位"; rankClass += " rank-3"; }
+
+        const row = document.createElement("div");
+        row.className = "ranking-item";
+        row.onclick = () => {
+          closeSecretPlayModal();
+          loadChapter(item.chapterIdx, item.omakeIdx);
+          switchView("lyric");
+        };
+        row.innerHTML = `
+          <div class="ranking-left">
+            <div class="${rankClass}">${rankLabel}</div>
+            <div class="rank-song-info">
+              <div class="rank-song-name">${item.name}</div>
+              <div class="rank-song-sub">${item.sub}</div>
+            </div>
+          </div>
+          <div class="rank-stats-group">
+            <div class="rank-plays">🎧 ${item.plays}</div>
+            <div class="rank-likes">👏 ${item.likes}</div>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
     }
 
     // ===== 曲ごとの「いいね！」カウント取得 ＆ 送信 =====
@@ -1901,6 +2147,7 @@
           player.removeAttribute("src");
           player.load();
         }
+        resetPlayTracker(archivePlayTracker, "");
         bar.style.display = "none";
         document.body.classList.remove("archive-mode");
         return;
@@ -1914,6 +2161,7 @@
       if (firstTrack && player) {
         player.src = firstTrack.mp3;
         player.load();
+        resetPlayTracker(archivePlayTracker, firstTrack.lyricFile.replace(".txt", ""));
       }
       renderArchiveTrackButtons();
     }
@@ -1962,6 +2210,7 @@
         currentArchiveTrackIdx = tIdx;
         player.src = track.mp3;
         player.load();
+        resetPlayTracker(archivePlayTracker, track.lyricFile.replace(".txt", ""));
         player.play().catch(() => {});
       }
       renderArchiveTrackButtons();
@@ -1973,6 +2222,7 @@
       player.addEventListener("play", renderArchiveTrackButtons);
       player.addEventListener("pause", renderArchiveTrackButtons);
       player.addEventListener("ended", renderArchiveTrackButtons);
+      attachPlayCounter(player, archivePlayTracker);
     }
 
     // ----- 歌詞／鏡像比較モーダル -----
@@ -2376,12 +2626,14 @@
         player.style.display = "block";
         status.innerText = "";
         player.load();
+        resetPlayTracker(mainPlayTracker, track.file.replace(".txt", ""));
       } else {
         player.pause();
         player.removeAttribute("src");
         player.load();
         audioCard.style.display = "none";
         rankingBar.style.display = "none";
+        resetPlayTracker(mainPlayTracker, "");
       }
 
       const lyrics = await fetchText("lyrics/" + track.file);
@@ -2443,12 +2695,15 @@
           player.src = ch.mp3;
           player.style.display = "block";
           status.innerText = "";
+          const songKey = ch.lyricFile ? ch.lyricFile.replace(".txt", "") : "";
+          resetPlayTracker(mainPlayTracker, songKey);
         } else {
           player.pause();
           player.removeAttribute("src");
           player.load();
           audioCard.style.display = "none";
           rankingBar.style.display = "none";
+          resetPlayTracker(mainPlayTracker, "");
         }
       }
 
@@ -2534,7 +2789,6 @@
       const lyricEl = document.getElementById("lyrics-text");
       novelEl.style.fontSize = fontSizes[currentFontSizeIdx];
       lyricEl.style.fontSize = fontSizes[currentFontSizeIdx];
-      // (極細)の時は少し細身・引き締め設定にする
       const weight = (currentFontSizeIdx === 4) ? "300" : "";
       novelEl.style.fontWeight = weight;
       lyricEl.style.fontWeight = weight;
@@ -2548,6 +2802,7 @@
         player.addEventListener("play", () => eq.classList.add("playing"));
         player.addEventListener("pause", () => eq.classList.remove("playing"));
         player.addEventListener("ended", () => eq.classList.remove("playing"));
+        attachPlayCounter(player, mainPlayTracker);
       }
     }
 
